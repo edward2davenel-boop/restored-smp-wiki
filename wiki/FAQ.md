@@ -7,12 +7,57 @@ Suis les étapes de la page [[Rejoindre-le-serveur]].
 Oui, jouer sur Restored SMP est gratuit. Aucun achat n'est nécessaire pour profiter du serveur.
 
 ### Java ou Bedrock ?
-Le serveur tourne sur **Java Edition**. Si une passerelle Bedrock est mise en place, elle sera annoncée sur le Discord.
+Oui, le serveur accepte **Java Edition** et **Bedrock Edition**. Java : `restored.serveminecraft.net`. Bedrock : `substrate-large.tun.ply.gg`, port `19132`. Utilise Minecraft **1.21.x**.
 
-### Puis-je utiliser des mods ?
-Oui, tant qu'ils ne donnent aucun avantage déloyal.
-**Autorisés** : Sodium, OptiFine, un zoom, une minimap sans affichage des joueurs ni des entités, les shaders et les resource packs.
-**Interdits** : X-Ray, fly, kill aura, autoclicker et tout client de triche.
+### Quels mods sont autorisés ?
+Les mods sont classés en trois listes. En cas de doute, ouvre un ticket sur le Discord avant de jouer.
+
+**Autorisés**
+
+- Mods de performance (OptiFine, Sodium, Indium, Lithium). Ouvre un ticket si le tien n'est pas dans la liste.
+- Packs de texture ou mods cosmétiques personnels (shaders, capes, Visuality, Effective). Ouvre un ticket si le tien n'est pas dans la liste.
+- Just Enough Items (JEI)
+- Mods de zoom (Zoomify, OptiFine et similaires)
+- Fullbright (Gamma Utils)
+- Mods de chat (Chat Heads, Compact Chat, Stendhal et similaires)
+- Mods de son (Ambient Sounds et similaires)
+- Ambient Environment
+- Shulker Box Tooltips
+- Talk Bubbles
+- Mod Menu
+- Essentials
+- MouseTweaks
+- AutoRelog
+- Distant Horizons
+- Affichage des FPS
+- Customizable Crosshairs
+- Chest Tracker
+- Apple Skin
+- Coordinates Displayer
+- BetterF3
+
+**Avec restrictions**
+
+- **MacroKeybinds** : une seule action à la fois (exemple : `/home`). Pas d'enchaînement d'actions (exemple : `/spawn` puis `/home`).
+- **Minimap** : le radar des entités et les fonctions de grotte ou de sous-sol doivent être désactivés.
+- **Xaero's Map** : Block map settings → Cave mode : OFF. Entity Radar Settings → Display Radar : OFF.
+- **Litematica** : Printer et EasyPlace / Air Place ne sont pas autorisés.
+- **Autosorters (coffres ou inventaires)** : autorisés, mais peuvent déclencher l'anticheat. À utiliser à tes risques.
+
+**Interdits**
+
+- StepUp
+- Autoclickers et tout mod qui automatise les clics
+- Tout mod qui copie la pose d'échafaudage de Bedrock
+- FreeCam et tout mod de caméra qui détache la vue de ton joueur
+- Cut Through
+- Inventory Move
+- Tout mod qui retire le brouillard sous la lave
+- World Downloader
+- Do A Barrel Roll (déclenche l'anticheat)
+- Tout mod qui vise automatiquement à ta place (arcs, épées et similaires)
+- Baritone et tout outil de minage AFK
+- Accurate Block Placement
 
 ### Puis-je inviter des amis ?
 Oui. Chaque joueur est responsable du comportement de ses invités : ils doivent aussi respecter les [[Regles|règles]].

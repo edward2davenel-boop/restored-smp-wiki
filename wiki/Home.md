@@ -1,6 +1,6 @@
 # Bienvenue sur le wiki de Restored SMP
 
-Restored SMP est un serveur **Minecraft Java Edition** en **survie multijoueur** : un seul monde, partagé par tous les joueurs, où chacun construit sa base et évolue à son rythme.
+Restored SMP est un serveur **Minecraft Java et Bedrock Edition** en **survie multijoueur** : un seul monde, partagé par tous les joueurs, où chacun construit sa base et évolue à son rythme.
 
 > ⚠️ **À compléter avant publication** : remplace l'adresse du serveur et le lien Discord par les vraies valeurs.
 
@@ -8,7 +8,7 @@ Restored SMP est un serveur **Minecraft Java Edition** en **survie multijoueur**
 
 | Info | Valeur |
 | --- | --- |
-| Édition | Java Edition |
+| Édition | Java et Bedrock |
 | Version | 1.21.x |
 | Adresse (IP) | À compléter |
 | Discord | À compléter |

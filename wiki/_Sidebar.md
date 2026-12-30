@@ -6,3 +6,7 @@
 - [[Rangs-et-commandes|Rangs et commandes]]
 - [[Gameplay]]
 - [[FAQ]]
+- [[Staff]]
+- [[Vote]]
+- [[Boutique]]
+- [[Discord]]

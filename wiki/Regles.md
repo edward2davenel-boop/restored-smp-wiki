@@ -1,31 +1,36 @@
-# Règles
+# Règles de Restored SMP (serveur et Discord)
 
-> **En résumé** : sois respectueux, joue fair-play, ne touche pas à ce qui n'est pas à toi et signale les problèmes au staff au lieu de te faire justice toi-même.
+En rejoignant Restored SMP, tu acceptes ces règles. Elles s'appliquent sur le serveur et sur le Discord.
 
-Ces règles s'appliquent au chat du serveur, au Discord et à toutes les interactions entre joueurs. En rejoignant Restored SMP, tu les acceptes.
+1. **Reste respectueux** : ni harcèlement ni toxicité.
+2. **Utilise chaque salon pour son sujet.**
+3. **Ne ping pas le staff sans permission**, ouvre un ticket.
+4. **Aucune triche** : hacks, macros, autoclickers ou mods avantageux.
+5. **Deux comptes maximum.** Connexion partagée : préviens le staff.
+6. **Aucun racisme, discrimination ou propos haineux.**
+7. **Respecte les conditions de Discord et l'EULA de Minecraft.**
+8. **Pseudo, skin, constructions et messages doivent rester corrects.**
+9. **Ne mens pas au staff.**
+10. **Ne contourne pas une sanction.**
+11. **N'exploite pas les bugs**, signale-les.
+12. **Pas de grief, de vol ni d'arnaque.** Ne vends que ce que tu possèdes.
+13. **Ne partage aucune information personnelle.**
+14. **Pas d'échange contre de l'argent réel**, des comptes ou des biens externes.
+15. **Pas de pub pour d'autres serveurs** ni de liens non officiels.
+16. **N'usurpe l'identité de personne.**
+17. **Pas de spam** (annonces espacées d'au moins 5 minutes). Français ou anglais dans le chat public.
+18. **Ne provoque pas de lag** et ne perturbe pas le serveur.
+19. **Ne contourne pas le filtre du chat.**
+20. **Évite la politique et la religion en public.**
+21. **Pas de mendicité.**
+22. **Pas de trolling ni de gêne volontaire.**
+23. **Laisse 50 à 100 blocs** entre ton claim et celui d'un autre. Ne demande pas la suppression d'un claim sans projet dans la zone ou permission.
+24. **Pas de flirt en public.**
+25. **Ne manipule pas les joueurs** et ne mens pas sur la valeur d'un objet.
 
-## 1. Respect
+Le staff décide des sanctions et des exceptions. Les règles peuvent évoluer.
 
-- Reste courtois avec tous les joueurs. Pas d'insultes, de harcèlement ni de discriminations.
-- Pas de spam, de flood ni de majuscules à répétition.
-- Pas de publicité pour un autre serveur, un site ou un produit.
-- Ne partage pas d'informations personnelles, les tiennes comme celles des autres.
-
-## 2. Fair-play
-
-- Aucun cheat, hack, client modifié ou macro : X-Ray, kill aura, fly, autoclicker et compagnie.
-- Les bugs et les failles servent à être signalés, pas à être exploités. Un bug exploité est sanctionné, même si tu l'as trouvé par hasard.
-- Pas de machines à lag ni de fermes qui ralentissent le serveur.
-- Seuls les mods listés dans la [[FAQ]] sont autorisés.
-
-## 3. Constructions
-
-- Ne casse pas, ne vole pas et ne fouille pas ce qui ne t'appartient pas.
-- Construis à distance raisonnable des autres bases, sauf accord de ton voisin.
-- Pas de pièges ni de constructions qui bloquent les chemins ou le spawn.
-- Le staff peut recycler les constructions abandonnées depuis longtemps.
-
-## 4. Sanctions
+## Sanctions
 
 Le staff choisit la sanction selon la gravité et la répétition des faits. Un même écart peut passer directement à l'étape suivante en cas de récidive.
 

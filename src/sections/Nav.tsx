@@ -1,28 +1,22 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useScroll } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { Button } from '../components/Button'
+import { Container } from '../components/Container'
 import { Logo } from '../components/Logo'
 import { pages, server } from '../content'
 import { cx } from '../lib/cx'
 
 const links = pages.map((page) => ({
-  label: page.title,
+  label: page.nav ?? page.title,
   href: page.slug === 'accueil' ? '#/' : `#/${page.slug}`,
   slug: page.slug,
 }))
 
 export function Nav({ current }: { current: string }) {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const { scrollYProgress } = useScroll()
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -36,35 +30,36 @@ export function Nav({ current }: { current: string }) {
     : { label: 'Rejoindre le serveur', href: '#/rejoindre', external: false }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-      <motion.nav
-        initial={{ y: -16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={cx(
-          'relative flex h-14 w-full max-w-[1120px] items-center justify-between rounded-control-lg px-3 pl-4 transition-[background-color,box-shadow] duration-300',
-          scrolled || open ? 'depth bg-bg/70 shadow-[0_10px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl' : 'bg-transparent',
-        )}
-      >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+      <Container className="flex h-16 items-center justify-between gap-4">
         <Logo />
-        <ul className="hidden items-center gap-1 lg:flex">
-          {links.map((link) => (
-            <li key={link.slug}>
+        <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 lg:flex">
+          {links.map((link) => {
+            const active = current === link.slug
+            return (
               <a
+                key={link.slug}
                 href={link.href}
-                aria-current={current === link.slug ? 'page' : undefined}
+                aria-current={active ? 'page' : undefined}
                 className={cx(
-                  'inline-flex h-9 items-center rounded-[12px] px-3 text-[14px] transition-colors hover:bg-white/[0.06] hover:text-fg',
-                  current === link.slug ? 'bg-white/[0.06] text-fg' : 'text-muted',
+                  'group relative inline-flex h-9 items-center whitespace-nowrap rounded-full px-2.5 text-[13.5px] font-medium transition-colors xl:px-3.5 xl:text-[14px]',
+                  active ? 'text-fg' : 'text-muted hover:bg-surface hover:text-fg',
                 )}
               >
+                {active && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent"
+                    transition={{ type: 'spring', stiffness: 520, damping: 38 }}
+                  />
+                )}
                 {link.label}
               </a>
-            </li>
-          ))}
-        </ul>
+            )
+          })}
+        </nav>
         <div className="hidden items-center gap-2 lg:flex">
-          <Button href={cta.href} {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})} className="h-9 rounded-[12px] px-4 text-[14px]">
+          <Button href={cta.href} {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})} className="h-9 px-3.5 text-[13.5px] xl:px-4 xl:text-[14px]">
             {cta.label}
           </Button>
         </div>
@@ -73,47 +68,76 @@ export function Nav({ current }: { current: string }) {
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="grid size-9 place-items-center rounded-[12px] text-fg transition-colors hover:bg-white/[0.06] lg:hidden"
+          className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-fg transition-colors hover:border-ink/30 lg:hidden"
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={open ? 'close' : 'menu'}
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: 90, opacity: 0 }}
+              transition={{ duration: 0.15 }}
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </motion.span>
+          </AnimatePresence>
         </button>
-      </motion.nav>
+      </Container>
 
       <AnimatePresence>
         {open && (
           <motion.div
             key="sheet"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-            className="depth absolute inset-x-4 top-[76px] rounded-card bg-surface p-3 shadow-glow lg:hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-line bg-bg lg:hidden"
           >
-            <ul className="flex flex-col">
-              {links.map((link) => (
-                <li key={link.slug}>
-                  <a
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={current === link.slug ? 'page' : undefined}
-                    className={cx(
-                      'flex h-12 items-center rounded-control px-3 text-[16px] transition-colors hover:bg-white/[0.06]',
-                      current === link.slug ? 'text-fg' : 'text-muted',
-                    )}
+            <div className="px-5 pb-5 pt-3">
+              <ul className="flex flex-col">
+                {links.map((link, i) => (
+                  <motion.li
+                    key={link.slug}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.25, delay: 0.04 + i * 0.035 }}
                   >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-2 border-t border-line pt-3">
-              <Button href={cta.href} {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})} onClick={() => setOpen(false)} className="w-full">
-                {cta.label}
-              </Button>
+                    <a
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={current === link.slug ? 'page' : undefined}
+                      className={cx(
+                        'flex h-12 items-center border-b border-line px-2 text-[16px] font-medium transition-colors',
+                        current === link.slug ? 'text-accent' : 'text-muted hover:text-fg',
+                      )}
+                    >
+                      {link.label}
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+              <motion.div
+                className="mt-4"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: 0.04 + links.length * 0.035 }}
+              >
+                <Button href={cta.href} {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})} onClick={() => setOpen(false)} className="w-full">
+                  {cta.label}
+                </Button>
+              </motion.div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Reading progress, tied to the page scroll. */}
+      <motion.div
+        aria-hidden
+        style={{ scaleX: scrollYProgress }}
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
+      />
     </header>
   )
 }
