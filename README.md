@@ -19,10 +19,6 @@ Dans `src/content.ts`, en haut du fichier :
 bun install
 bun run dev        # http://localhost:5173 (Vite + le Worker en workerd)
 bun run build      # dist/client (site statique) + dist/restored_smp_wiki/index.js (Worker)
-bun run pages      # construit le site et met à jour docs/ pour GitHub Pages
-```
-
-```sh
 bun run typecheck
 bun run test
 ```
@@ -41,10 +37,10 @@ bun run test
 
 ## Publication
 
-- **GitHub Pages (site)** : le dossier `docs/` contient le site déjà
-  construit. Après un changement de contenu : `bun run pages`, puis commit et
-  push. Dans **Settings → Pages**, la source est la branche `main`, dossier
-  `/docs`. Le site est servi sur `https://<pseudo>.github.io/<repo>/`.
+- **GitHub Pages (site)** : le workflow `.github/workflows/deploy.yml` construit
+  le site et le publie à chaque push sur `main`. La source Pages est réglée sur
+  **GitHub Actions**. Le site est servi sur
+  `https://<pseudo>.github.io/<repo>/`.
 - **GitHub Wiki** : pousse le dossier `wiki/` dans le dépôt `.wiki.git` du
   dépôt (onglet Wiki activé dans **Settings → Features → Wikis**).
 - **Cloudflare (optionnel)** : `deploy.json` et `wrangler.jsonc` pointent
