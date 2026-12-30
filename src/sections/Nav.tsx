@@ -30,8 +30,8 @@ export function Nav({ current }: { current: string }) {
     : { label: 'Rejoindre le serveur', href: '#/rejoindre', external: false }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-4">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-bg/80 backdrop-blur-xl">
+      <Container className="flex h-16 max-w-[1200px] items-center justify-between gap-4">
         <Logo />
         <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 lg:flex">
           {links.map((link) => {
@@ -42,15 +42,15 @@ export function Nav({ current }: { current: string }) {
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 className={cx(
-                  'group relative inline-flex h-9 items-center whitespace-nowrap rounded-full px-2.5 text-[13.5px] font-medium transition-colors xl:px-3.5 xl:text-[14px]',
-                  active ? 'text-fg' : 'text-muted hover:bg-surface hover:text-fg',
+                  'relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2.5 text-[13.5px] font-medium transition-colors xl:px-3',
+                  active ? 'text-fg' : 'text-muted hover:bg-white/[0.05] hover:text-fg',
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent"
-                    transition={{ type: 'spring', stiffness: 520, damping: 38 }}
+                    className="absolute inset-0 -z-10 rounded-lg border border-accent/25 bg-accent/10"
+                    transition={{ type: 'spring', stiffness: 500, damping: 36 }}
                   />
                 )}
                 {link.label}
@@ -59,7 +59,11 @@ export function Nav({ current }: { current: string }) {
           })}
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
-          <Button href={cta.href} {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})} className="h-9 px-3.5 text-[13.5px] xl:px-4 xl:text-[14px]">
+          <Button
+            href={cta.href}
+            {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+            className="h-9 px-4 text-[13.5px]"
+          >
             {cta.label}
           </Button>
         </div>
@@ -68,7 +72,7 @@ export function Nav({ current }: { current: string }) {
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-fg transition-colors hover:border-ink/30 lg:hidden"
+          className="grid size-10 place-items-center rounded-lg border border-line bg-surface text-fg transition-colors hover:border-white/25 lg:hidden"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -94,22 +98,24 @@ export function Nav({ current }: { current: string }) {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-line bg-bg lg:hidden"
           >
-            <div className="px-5 pb-5 pt-3">
-              <ul className="flex flex-col">
+            <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pb-6 pt-3">
+              <ul className="grid grid-cols-2 gap-1.5">
                 {links.map((link, i) => (
                   <motion.li
                     key={link.slug}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.25, delay: 0.04 + i * 0.035 }}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.22, delay: 0.03 + i * 0.025 }}
                   >
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
                       aria-current={current === link.slug ? 'page' : undefined}
                       className={cx(
-                        'flex h-12 items-center border-b border-line px-2 text-[16px] font-medium transition-colors',
-                        current === link.slug ? 'text-accent' : 'text-muted hover:text-fg',
+                        'flex h-12 items-center rounded-xl border px-3.5 text-[15px] font-medium transition-colors',
+                        current === link.slug
+                          ? 'border-accent/40 bg-accent/10 text-accent'
+                          : 'border-line bg-surface text-muted hover:text-fg',
                       )}
                     >
                       {link.label}
@@ -121,9 +127,14 @@ export function Nav({ current }: { current: string }) {
                 className="mt-4"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: 0.04 + links.length * 0.035 }}
+                transition={{ duration: 0.25, delay: 0.04 + links.length * 0.025 }}
               >
-                <Button href={cta.href} {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})} onClick={() => setOpen(false)} className="w-full">
+                <Button
+                  href={cta.href}
+                  {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  onClick={() => setOpen(false)}
+                  className="h-12 w-full"
+                >
                   {cta.label}
                 </Button>
               </motion.div>
