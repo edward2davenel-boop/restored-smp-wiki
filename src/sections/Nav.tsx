@@ -14,6 +14,9 @@ const links = pages.map((page) => ({
   slug: page.slug,
 }))
 
+// Fast start, soft landing, no bounce (shared with the CSS entrances).
+const tickEase: [number, number, number, number] = [0.16, 1, 0.3, 1]
+
 export function Nav({ current }: { current: string }) {
   const [open, setOpen] = useState(false)
   const { scrollYProgress } = useScroll()
@@ -50,7 +53,7 @@ export function Nav({ current }: { current: string }) {
                   <motion.span
                     layoutId="nav-active"
                     className="absolute inset-0 -z-10 rounded-none bg-accent shadow-[inset_0_2px_0_#ffa64f,inset_0_-3px_0_#b3490a]"
-                    transition={{ type: 'spring', stiffness: 500, damping: 36 }}
+                    transition={{ type: 'tween', duration: 0.32, ease: tickEase }}
                   />
                 )}
                 {link.label}
@@ -77,10 +80,10 @@ export function Nav({ current }: { current: string }) {
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={open ? 'close' : 'menu'}
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.15 }}
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.6 }}
+              transition={{ duration: 0.18, ease: tickEase }}
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </motion.span>
@@ -95,17 +98,16 @@ export function Nav({ current }: { current: string }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.3, ease: tickEase }}
             className="overflow-hidden border-t border-line bg-bg lg:hidden"
           >
             <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pb-6 pt-3">
               <ul className="grid grid-cols-2 gap-1.5">
                 {links.map((link, i) => (
-                  <motion.li
+                  <li
                     key={link.slug}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.22, delay: 0.03 + i * 0.025 }}
+                    className="sheet-item"
+                    style={{ animationDelay: `${0.06 + i * 0.04}s` }}
                   >
                     <a
                       href={link.href}
@@ -120,14 +122,12 @@ export function Nav({ current }: { current: string }) {
                     >
                       {link.label}
                     </a>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
-              <motion.div
-                className="mt-4"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: 0.04 + links.length * 0.025 }}
+              <div
+                className="sheet-item mt-4"
+                style={{ animationDelay: `${0.08 + links.length * 0.04}s` }}
               >
                 <Button
                   href={cta.href}
@@ -137,17 +137,17 @@ export function Nav({ current }: { current: string }) {
                 >
                   {cta.label}
                 </Button>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Reading progress, tied to the page scroll. */}
+      {/* Reading progress, tied to the page scroll: pixel stripes that march. */}
       <motion.div
         aria-hidden
         style={{ scaleX: scrollYProgress }}
-        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
+        className="progress-blocks absolute inset-x-0 -bottom-px h-0.5 origin-left"
       />
     </header>
   )

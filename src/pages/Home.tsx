@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Check, Copy, Gamepad2, HelpCircle, MessageCircle, ScrollText, ShoppingBag, Terminal, ThumbsUp, Users } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 
 import { Inline } from '../components/Blocks'
 import { Button } from '../components/Button'
@@ -25,17 +26,49 @@ const pageIcons: Record<string, typeof ScrollText> = {
 
 const quickstartIcons = ['chat', 'server', 'scroll', 'compass']
 
-// Tiny pixel squares that burst and rain when the IP is copied.
+// Parallax: writes the scroll position into a CSS variable on the hero.
+// Off when the visitor asked for reduced motion and on small screens.
+function useParallax(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.matchMedia('(max-width: 640px)').matches) return
+
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const y = Math.min(window.scrollY, el.offsetHeight)
+      el.style.setProperty('--sy', `${Math.round(y)}px`)
+    }
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) window.cancelAnimationFrame(raf)
+      el.style.removeProperty('--sy')
+    }
+  }, [ref])
+}
+
+// Pixel squares that explode out of the IP box, then fall, when it is copied.
 function PixelRain({ burst }: { burst: number }) {
   if (!burst) return null
-  const pixels = Array.from({ length: 16 }, (_, i) => {
-    const angle = (i / 16) * Math.PI * 2
+  const pixels = Array.from({ length: 24 }, (_, i) => {
+    const angle = (i / 24) * Math.PI * 2
+    const dist = 26 + (i % 5) * 13
     return {
       i,
-      px: `${Math.round(Math.cos(angle) * (18 + (i % 4) * 8))}px`,
-      py: `${Math.round(22 + Math.sin(angle) * 14 + (i % 3) * 10)}px`,
-      color: i % 3 === 0 ? '#ffc62e' : i % 3 === 1 ? '#ff7a1a' : '#ff9a45',
-      delay: `${(i % 4) * 18}ms`,
+      px: `${Math.round(Math.cos(angle) * dist)}px`,
+      py: `${Math.round(Math.abs(Math.sin(angle)) * dist * 0.9 + 10)}px`,
+      color: ['#ffc62e', '#ff7a1a', '#e4472a', '#ffd98a'][i % 4],
+      delay: `${(i % 5) * 16}ms`,
+      size: i % 4 === 0 ? 8 : i % 2 === 0 ? 6 : 4,
     }
   })
   return (
@@ -43,10 +76,13 @@ function PixelRain({ burst }: { burst: number }) {
       {pixels.map((p) => (
         <span
           key={`${burst}-${p.i}`}
-          className="absolute size-[5px]"
+          className="pixel-shard absolute"
           style={{
+            width: p.size,
+            height: p.size,
             background: p.color,
-            animation: `pixel-rain 620ms steps(7, end) ${p.delay} forwards`,
+            boxShadow: '0 0 8px rgba(255, 160, 60, 0.8)',
+            animation: `ip-burst 820ms cubic-bezier(0.16, 1, 0.3, 1) ${p.delay} forwards`,
             ['--px' as string]: p.px,
             ['--py' as string]: p.py,
           }}
@@ -75,85 +111,112 @@ function useCopy(value: string) {
 function IpBox({ label, value }: { label: string; value: string }) {
   const { copied, burst, copy } = useCopy(value)
   return (
-    <motion.button
-      type="button"
-      onClick={copy}
-      title="Copier l’adresse du serveur"
-      whileTap={{ y: 2 }}
-      className="voxel group relative flex min-h-[68px] min-w-0 items-center gap-3 bg-surface px-4 py-3 text-left shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-colors hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
-    >
-      <PixelRain burst={burst} />
-      <span className="min-w-0 flex-1">
-        <span className="block font-pixel text-[12.5px] font-bold uppercase tracking-[0.14em] text-lava">{label}</span>
-        <span className="mt-0.5 block break-all font-mono text-[13.5px] font-medium leading-snug text-fg sm:text-[14px]">{value}</span>
-      </span>
-      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 border-2 border-line bg-bg px-2.5 py-1.5 text-[12.5px] font-bold text-accent-2 transition-colors group-hover:border-accent group-hover:text-lava">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={copied ? 'check' : 'copy'}
-            className="inline-flex"
-            initial={{ scale: 0.4 }}
-            animate={{ scale: 1 }}
-            exit={{ scale: 0.4 }}
-            transition={{ duration: 0.12 }}
-          >
-            {copied ? <Check className="size-4 text-lava" /> : <Copy className="size-4" />}
-          </motion.span>
-        </AnimatePresence>
-        {copied ? 'IP copiée' : 'Copier'}
-      </span>
-    </motion.button>
+    <div className="relative min-w-0">
+      {copied && (
+        <span aria-hidden className="copied-toast pointer-events-none absolute left-1/2 top-0 z-20 border-2 border-lava bg-[#1a1207] px-3 py-1.5 font-pixel text-[13px] font-bold uppercase tracking-[0.12em] text-lava shadow-[inset_0_-3px_0_#8a3300,0_6px_18px_rgba(0,0,0,0.6)]">
+          IP copiée
+        </span>
+      )}
+      <motion.button
+        type="button"
+        onClick={copy}
+        title="Copier l’adresse du serveur"
+        whileTap={{ y: 3 }}
+        transition={{ duration: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        className="voxel btn-sheen group relative flex min-h-[68px] w-full min-w-0 items-center gap-3 bg-surface px-4 py-3 text-left shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-colors hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
+      >
+        <PixelRain burst={burst} />
+        <span className="min-w-0 flex-1">
+          <span className="block font-pixel text-[12.5px] font-bold uppercase tracking-[0.14em] text-lava">{label}</span>
+          <span className="mt-0.5 block break-all font-mono text-[13.5px] font-medium leading-snug text-fg sm:text-[14px]">{value}</span>
+        </span>
+        <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 border-2 border-line bg-bg px-2.5 py-1.5 text-[12.5px] font-bold text-accent-2 transition-colors group-hover:border-accent group-hover:text-lava">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={copied ? 'check' : 'copy'}
+              className="inline-flex"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {copied ? <Check className="size-4 text-lava" /> : <Copy className="size-4" />}
+            </motion.span>
+          </AnimatePresence>
+          {copied ? 'IP copiée' : 'Copier'}
+        </span>
+      </motion.button>
+    </div>
   )
 }
 
-// Decorative background: the real server screenshot stays clearly visible,
-// with a dark gradient for legibility plus pixel blocks and square embers.
+// Decorative background on three parallax layers: the real server screenshot
+// with a drifting pixel grid, a slowly pulsing lava glow, and rising embers.
 function HeroBackdrop() {
-  const embers = Array.from({ length: 12 }, (_, i) => ({
+  const embers = Array.from({ length: 14 }, (_, i) => ({
     i,
-    left: `${(i * 8.1 + 4) % 100}%`,
-    size: i % 3 === 0 ? 5 : i % 3 === 1 ? 3 : 4,
-    delay: `${(i * 1.15) % 9}s`,
-    duration: `${9 + (i % 5) * 1.6}s`,
-    drift: `${i % 2 === 0 ? 24 : -20}px`,
-    color: i % 4 === 0 ? '#ffc62e' : i % 4 === 1 ? '#ff7a1a' : '#ff9a45',
+    left: `${(i * 7.3 + 3) % 100}%`,
+    size: i % 3 === 0 ? 7 : i % 3 === 1 ? 4 : 5,
+    delay: `${(i * 0.95) % 9}s`,
+    duration: `${9 + (i % 5) * 1.4}s`,
+    drift: `${i % 2 === 0 ? 28 : -24}px`,
+    color: i % 4 === 0 ? '#ffc62e' : i % 4 === 1 ? '#ff7a1a' : '#ffb14a',
   }))
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <img
-        src={`${import.meta.env.BASE_URL}img/sunset.jpg`}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover object-center"
-      />
-      {/* Readability gradient: light at the top so the screenshot shows, dark behind the text */}
+      {/* Layer 1: screenshot + pixel grid (slow) */}
+      <div
+        className="absolute inset-0 will-change-transform"
+        style={{ transform: 'translate3d(0, calc(var(--sy, 0px) * 0.25), 0)' }}
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}img/sunset.jpg`}
+          alt=""
+          className="hero-zoom absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="grid-drift absolute inset-0 opacity-60" />
+      </div>
+      {/* Layer 2: lava glow (medium) */}
+      <div
+        className="absolute inset-0 will-change-transform"
+        style={{ transform: 'translate3d(0, calc(var(--sy, 0px) * 0.12), 0)' }}
+      >
+        <div className="lava-pulse absolute -bottom-[35%] left-1/2 h-[85vh] w-[140vw] rounded-full" />
+      </div>
+      {/* Readability gradients stay fixed so the text stays legible */}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,16,20,0.25)_0%,rgba(14,16,20,0.55)_45%,rgba(14,16,20,0.94)_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(14,16,20,0.25)_0%,rgba(14,16,20,0.55)_70%,rgba(14,16,20,0.85)_100%)]" />
-      {/* Subtle warm cycle */}
-      <div
-        className="day-night-layer absolute inset-0 bg-[radial-gradient(ellipse_at_70%_25%,rgba(255,198,46,0.22)_0%,transparent_55%)]"
-        style={{ animation: 'day-night 24s ease-in-out infinite' }}
-      />
       <div className="bg-pixel absolute inset-0 opacity-30" />
-      {embers.map((e) => (
-        <span
-          key={e.i}
-          className="ember absolute bottom-[-12px] block"
-          style={{
-            left: e.left,
-            width: e.size,
-            height: e.size,
-            background: e.color,
-            opacity: 0,
-            animation: `ember-rise ${e.duration} steps(9, end) ${e.delay} infinite`,
-            ['--drift' as string]: e.drift,
-          }}
-        />
-      ))}
+      {/* Layer 3: embers (fastest) */}
+      <div
+        className="absolute inset-0 will-change-transform"
+        style={{ transform: 'translate3d(0, calc(var(--sy, 0px) * 0.45), 0)' }}
+      >
+        {embers.map((e) => (
+          <span
+            key={e.i}
+            className="ember absolute bottom-[-12px] block"
+            style={{
+              left: e.left,
+              width: e.size,
+              height: e.size,
+              background: e.color,
+              boxShadow: '0 0 10px rgba(255, 150, 40, 0.75)',
+              opacity: 0,
+              animation: `spark-rise ${e.duration} linear ${e.delay} infinite`,
+              ['--drift' as string]: e.drift,
+            }}
+          />
+        ))}
+      </div>
     </div>
   )
 }
 
 export function Home() {
+  const heroRef = useRef<HTMLElement>(null)
+  useParallax(heroRef)
+
   const docs = pages.filter((page) => page.slug !== 'accueil')
   const cta = server.discord
     ? { label: 'Rejoindre le Discord', href: server.discord, external: true }
@@ -169,36 +232,36 @@ export function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden pt-16">
+      <section ref={heroRef} className="relative overflow-hidden pt-16">
         <HeroBackdrop />
 
         <Container className="relative pb-12 pt-6 sm:pb-16 sm:pt-10">
           {/* Official logo, large and untouched */}
-          <div className="logo-drop mx-auto w-fit">
+          <div className="logo-snap mx-auto w-fit">
             <LogoMark className="h-36 w-auto sm:h-48 lg:h-52" />
           </div>
 
           <div className="mx-auto mt-4 flex max-w-3xl flex-col items-center text-center">
-            <p className="hero-rise inline-flex items-center gap-2 border-2 border-line bg-bg/85 px-3.5 py-1.5 text-[13px] font-semibold text-fg" style={{ animationDelay: '0.12s' }}>
-              <span className="animate-mc-pulse size-2 bg-lava" />
+            <p className="hero-snap inline-flex items-center gap-2 border-2 border-line bg-bg/85 px-3.5 py-1.5 text-[13px] font-semibold text-fg" style={{ animationDelay: '0.12s' }}>
+              <span className="animate-led-blink size-2 bg-lava" />
               {home.badge}
             </p>
 
             <h1
-              className="hero-rise mt-4 text-balance font-pixel text-[31px] font-bold uppercase leading-[1.04] text-pixel-shadow sm:text-[43px] lg:text-[50px]"
+              className="hero-snap mt-4 text-balance font-pixel text-[31px] font-bold uppercase leading-[1.04] text-pixel-shadow sm:text-[43px] lg:text-[50px]"
               style={{ animationDelay: '0.2s' }}
             >
               {home.title} <span className="text-accent-2">{home.highlight}</span>
             </h1>
 
             <p
-              className="hero-rise mt-4 max-w-2xl text-pretty text-[16.5px] leading-relaxed text-fg sm:text-[17.5px] [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]"
+              className="hero-snap mt-4 max-w-2xl text-pretty text-[16.5px] leading-relaxed text-fg sm:text-[17.5px] [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]"
               style={{ animationDelay: '0.28s' }}
             >
               {home.description}
             </p>
 
-            <div className="hero-rise mt-5 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row" style={{ animationDelay: '0.36s' }}>
+            <div className="hero-snap mt-5 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row" style={{ animationDelay: '0.36s' }}>
               <Button size="lg" href={home.primary.href}>
                 {home.primary.label}
                 <ArrowRight />
@@ -208,14 +271,14 @@ export function Home() {
               </Button>
             </div>
 
-            <div className="hero-rise mt-6 grid w-full gap-3 sm:grid-cols-2" style={{ animationDelay: '0.44s' }}>
+            <div className="hero-snap mt-6 grid w-full gap-3 sm:grid-cols-2" style={{ animationDelay: '0.44s' }}>
               <IpBox label="Adresse Java" value={server.ip} />
               <IpBox label="Adresse Bedrock" value={`${server.bedrock.ip}:${server.bedrock.port}`} />
             </div>
           </div>
 
           {/* Stats strip */}
-          <Reveal delay={0.1} className="mt-8">
+          <Reveal delay={0.15} className="mt-8">
             <dl className="voxel grid grid-cols-2 bg-surface shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] lg:grid-cols-4">
               {stats.map((stat, i) => (
                 <div
@@ -244,8 +307,8 @@ export function Home() {
           <SectionHeading align="left" eyebrow="Démarrage rapide" title="Bien démarrer sur le serveur" />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {home.quickstart.map((step, i) => (
-              <Reveal key={step.title} delay={i * 0.05}>
-                <li className="voxel group relative flex h-full flex-col bg-surface p-6 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-transform duration-100 hover:-translate-y-1">
+              <Reveal key={step.title} delay={i * 0.12} variant="far">
+                <li className="card-3d voxel group relative flex h-full flex-col bg-surface p-6 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e]">
                   <span aria-hidden className="absolute right-5 top-4 font-pixel text-[34px] font-bold leading-none text-line transition-colors group-hover:text-accent/50">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -280,10 +343,10 @@ export function Home() {
             {docs.map((page, i) => {
               const Icon = pageIcons[page.slug]
               return (
-                <Reveal key={page.slug} delay={(i % 3) * 0.05}>
+                <Reveal key={page.slug} delay={i * 0.1} variant="far">
                   <a
                     href={`#/${page.slug}`}
-                    className="voxel group relative flex h-full flex-col bg-surface p-6 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-transform duration-100 hover:-translate-y-1"
+                    className="card-3d voxel group relative flex h-full flex-col bg-surface p-6 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e]"
                   >
                     <span className="grid size-12 place-items-center border-2 border-accent/60 bg-accent/15 text-accent-2 transition-colors group-hover:bg-accent group-hover:text-[#1c0d02]">
                       {Icon ? <Icon className="size-5" /> : <PixelIcon name={page.slug === 'rejoindre' ? 'compass' : 'cube'} />}

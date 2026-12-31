@@ -62,7 +62,7 @@ export function ServerStatus({ className, variant = 'pill' }: { className?: stri
       <div aria-live="polite" className={cx('flex flex-col gap-1', className)}>
         <span className="font-pixel text-[28px] font-bold leading-none tracking-wide text-fg">{value}</span>
         <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted">
-          <span aria-hidden className={cx('size-2', dot, status?.online && 'animate-mc-pulse')} />
+          <span aria-hidden className={cx('size-2', dot, status?.online && 'animate-led-blink')} />
           {status?.online === true && status.players !== null ? 'en ligne' : text}
         </span>
       </div>
@@ -77,7 +77,7 @@ export function ServerStatus({ className, variant = 'pill' }: { className?: stri
         className,
       )}
     >
-      <span aria-hidden className={cx('size-2', dot, status?.online && 'animate-mc-pulse')} />
+      <span aria-hidden className={cx('size-2', dot, status?.online && 'animate-led-blink')} />
       {text}
     </span>
   )

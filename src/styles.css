@@ -194,118 +194,525 @@
   );
 }
 
-@keyframes mc-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
+/* ------------------------------------------------------------------------
+   Motion system: clean, confident block motion.
+   Blocks settle into place with a strong ease-out and no bounce. Entrances
+   use `backwards`, so the resting state is always the fully visible one and
+   text is never hidden if an animation cannot run.
+   ------------------------------------------------------------------------ */
 
-@keyframes mc-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(0.72);
-  }
-}
-
-/* Rising embers: small squares that drift up and fade (decorative only). */
-@keyframes ember-rise {
-  0% {
-    transform: translateY(0) translateX(0);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.85;
-  }
-  80% {
-    opacity: 0.45;
-  }
-  100% {
-    transform: translateY(-72vh) translateX(var(--drift, 12px));
-    opacity: 0;
-  }
-}
-
-/* Slow, subtle warm glow shift behind the hero (decorative only). */
-@keyframes day-night {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-
-/* Copy IP burst: pixels that pop out and rain down. */
-@keyframes pixel-rain {
-  0% {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--px, 0), var(--py, 40px)) scale(0.5);
-    opacity: 0;
-  }
-}
-
-/* Entrance animations move blocks; they never hide text or cards. */
-@keyframes reveal-up {
+/* Entrances: clear travel, no overshoot. */
+@keyframes rise-in {
   from {
-    transform: translateY(16px);
+    transform: translateY(30px) scale(0.985);
   }
   to {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
-
-@keyframes hero-rise {
+@keyframes slide-left-in {
   from {
-    transform: translateY(22px);
+    transform: translateX(-34px);
   }
   to {
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
-
-@keyframes logo-drop {
-  0% {
-    transform: translateY(-28px) scale(0.94);
+@keyframes slide-right-in {
+  from {
+    transform: translateX(34px);
   }
-  70% {
-    transform: translateY(4px) scale(1.015);
+  to {
+    transform: translateX(0);
   }
-  100% {
+}
+@keyframes pop-in {
+  from {
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
     transform: translateY(0) scale(1);
   }
 }
 
-/* Stepped animations in the spirit of Minecraft: motion jumps from frame to frame. */
-@utility animate-mc-bob {
-  animation: mc-bob 2.4s steps(6, end) infinite;
+/* Hero logo enters from above and settles softly. */
+@keyframes logo-in {
+  from {
+    transform: translateY(-56px) scale(0.92);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
 }
-@utility animate-mc-pulse {
-  animation: mc-pulse 1.4s steps(2, end) infinite;
+
+/* Hero screenshot: slow zoom-out that gives depth to the page. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Pixel grid: drifts one cell at a time, very slowly. */
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 48px 48px;
+  }
+}
+
+/* Decorative cubes that float on the spot (wiki header). */
+@keyframes block-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Online dot: soft on/off blink, like a server LED. */
+@keyframes led-blink {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0.35;
+  }
+}
+
+/* Colour squares under a title: they build up one by one. */
+@keyframes block-pop {
+  from {
+    transform: scale(0.2);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Button sheen: a light band crosses the button on hover. */
+@keyframes sheen {
+  from {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+/* Cards arrive from far away, in perspective, and settle flat. */
+@keyframes card-settle {
+  0% {
+    transform: perspective(1000px) translate3d(0, 84px, -200px) rotateX(16deg);
+  }
+  62% {
+    transform: perspective(1000px) translate3d(0, 0, -16px) rotateX(2deg);
+  }
+  100% {
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+/* Lava glow: slow, deep pulse (never a fast flash). */
+@keyframes lava-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+
+/* Opening sequence. */
+@keyframes intro-block-fall {
+  0% {
+    transform: translate3d(0, -62vh, 0) rotate(var(--rot, 0deg));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+@keyframes intro-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes intro-wave {
+  0% {
+    opacity: 0.95;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Copy toast. */
+@keyframes toast-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -70%) scale(0.9);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -115%) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -115%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(1);
+  }
+}
+
+/* Click shards fly out of the button and fall. */
+@keyframes shard-fly {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--dx, 40px), var(--dy, 40px)) scale(0.3) rotate(var(--rot, 90deg));
+    opacity: 0;
+  }
+}
+
+/* Rising sparks in the hero: squares that climb in steps and fade. */
+@keyframes spark-rise {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  40% {
+    transform: translate(calc(var(--drift, 12px) * 0.35), -30vh) scale(0.9);
+    opacity: 0.8;
+  }
+  70% {
+    transform: translate(calc(var(--drift, 12px) * 0.9), -55vh) scale(0.65);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(var(--drift, 12px), -80vh) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Warm sun glow: slow drift across the hero screenshot. */
+@keyframes sunset-glow {
+  0%,
+  100% {
+    transform: translateX(-5%) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(5%) scale(1.06);
+    opacity: 0.7;
+  }
+}
+
+/* Copy-IP burst: squares pop up in an arc, then fall and shrink. */
+@keyframes ip-burst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(calc(var(--px, 0px) * 0.7), calc(var(--py, 10px) * -1)) scale(0.95);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--px, 0px), calc(var(--py, 10px) + 30px)) scale(0.35);
+    opacity: 0;
+  }
+}
+
+/* Reading progress bar: pixel stripes that march forward. */
+@keyframes stripe-march {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 24px 0;
+  }
+}
+
+/* One shared ease: fast start, soft landing, no bounce. */
+.logo-snap {
+  animation: logo-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-snap {
+  animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.page-snap {
+  animation: rise-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-zoom {
+  animation: hero-zoom 16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.grid-drift {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-drift 9s linear infinite;
 }
 
 /* Default state is visible; the animation only runs when the block is reached. */
 @utility reveal {
   transform: none;
 }
-.reveal.is-in {
-  animation: reveal-up 0.42s steps(6, end) both;
+.reveal.is-in[data-motion='up'] {
+  animation: rise-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-.hero-rise {
-  animation: hero-rise 0.45s steps(6, end) both;
+.reveal.is-in[data-motion='left'] {
+  animation: slide-left-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-.logo-drop {
-  animation: logo-drop 0.65s cubic-bezier(0.3, 1.25, 0.5, 1) both;
+.reveal.is-in[data-motion='right'] {
+  animation: slide-right-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.reveal.is-in[data-motion='pop'] {
+  animation: pop-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.reveal.is-in[data-motion='far'] {
+  animation: card-settle 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Shot A (hero backdrop): slow lava pulse. */
+.lava-pulse {
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(255, 198, 46, 0.55) 0%,
+    rgba(255, 122, 26, 0.42) 32%,
+    rgba(228, 71, 42, 0.18) 55%,
+    transparent 72%
+  );
+  animation: lava-pulse 5.5s ease-in-out infinite;
+}
+
+/* Cards: 3D lift and orange glow on hover (pointer devices only). */
+.card-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-3d:hover,
+  .card-3d:focus-visible {
+    transform: perspective(900px) translateY(-9px) rotateX(5deg) rotateY(-3deg);
+    filter: drop-shadow(0 0 16px rgba(255, 122, 26, 0.55)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+  }
+}
+
+/* Page transition wall: blocks close over the screen, then scatter. */
+@keyframes wall-block-in {
+  from {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes wall-block-out {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 40vw), var(--dy, 40vh), 0) scale(0.55) rotate(var(--rot, 12deg));
+    opacity: 0;
+  }
+}
+@keyframes wall-bg-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wall-bg-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.page-wall {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.wall-bg {
+  position: absolute;
+  inset: 0;
+  background: #0e1014;
+  opacity: 0;
+  animation: wall-bg-in 0.12s linear forwards;
+}
+.wall-block {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: wall-block-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.wall-leaving .wall-bg {
+  animation: wall-bg-out 0.34s linear 0.14s forwards;
+}
+.wall-leaving .wall-block {
+  animation: wall-block-out 0.44s cubic-bezier(0.4, 0, 0.7, 1) var(--out-delay, 0s) forwards;
+}
+
+/* Opening overlay. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0e1014;
+  cursor: pointer;
+}
+.intro-leaving {
+  animation: intro-out 0.34s ease-out forwards;
+  /* Still on top and clickable while fading: no click can reach the page. */
+  pointer-events: auto;
+}
+.intro-block {
+  position: absolute;
+  display: block;
+  animation: intro-block-fall 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.28),
+    inset 0 3px 0 rgba(255, 255, 255, 0.22),
+    0 5px 0 rgba(0, 0, 0, 0.45);
+}
+.intro-logo {
+  animation: intro-logo-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.46s backwards;
+  filter: drop-shadow(0 10px 26px rgba(255, 122, 26, 0.35));
+}
+.intro-wave {
+  position: absolute;
+  inset: -60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 198, 46, 0.95) 0%, rgba(255, 122, 26, 0.85) 30%, rgba(255, 122, 26, 0) 62%);
+  animation: intro-wave 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.78s both;
+  opacity: 0;
+  pointer-events: none;
+}
+.intro-skip {
+  opacity: 0.75;
+}
+
+/* Copy toast and pixel shards. */
+.copied-toast {
+  animation: toast-pop 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  white-space: nowrap;
+}
+.shard-layer {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+}
+.shard {
+  position: absolute;
+  display: block;
+  animation: shard-fly 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Colour squares under a title appear one after another. */
+.reveal .heading-block {
+  transform-origin: left center;
+}
+.reveal.is-in .heading-block {
+  animation: block-pop 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.reveal.is-in .heading-block:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.reveal.is-in .heading-block:nth-child(3) {
+  animation-delay: 0.18s;
+}
+.reveal.is-in .heading-block:nth-child(4) {
+  animation-delay: 0.27s;
+}
+
+/* Mobile menu sheet items. */
+.sheet-item {
+  animation: slide-left-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Reading progress: two-colour pixel stripes that march forward. */
+.progress-blocks {
+  background-image: repeating-linear-gradient(90deg, #ff7a1a 0 12px, #ffc62e 12px 24px);
+  background-size: 24px 100%;
+  animation: stripe-march 0.9s linear infinite;
+}
+
+/* Button sheen on hover. */
+.btn-sheen {
+  position: relative;
+}
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+.btn-sheen:hover::after,
+.btn-sheen:focus-visible::after {
+  animation: sheen 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility animate-block-float {
+  animation: block-float 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@utility animate-led-blink {
+  animation: led-blink 1.8s steps(1, end) infinite;
 }
 
 @utility text-balance {
@@ -330,17 +737,47 @@
     scroll-behavior: auto !important;
   }
   .ember,
-  .day-night-layer {
+  .lava-pulse,
+  .grid-drift,
+  .shard-layer,
+  .intro,
+  .page-wall {
     display: none !important;
+  }
+  .card-3d:hover,
+  .card-3d:focus-visible {
+    transform: none;
+    filter: none;
+  }
+  /* The copy toast stays fully visible without motion. */
+  .copied-toast {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translate(-50%, -115%) !important;
   }
 }
 
-/* Lighter backdrop on small screens: fewer particles, no day/night layer. */
+/* Lighter backdrop on small screens: fewer particles, calmer effects. */
 @media (max-width: 640px) {
   .ember:nth-child(n + 7) {
     display: none;
   }
-  .day-night-layer {
+  .pixel-shard:nth-child(n + 13) {
+    display: none;
+  }
+  .shard:nth-child(n + 7) {
+    display: none;
+  }
+  .lava-pulse {
     animation: none;
+    opacity: 0.35;
+  }
+  .grid-drift {
+    animation: none;
+    opacity: 0.25;
+  }
+  .hero-zoom {
+    animation: none;
+    transform: none;
   }
 }

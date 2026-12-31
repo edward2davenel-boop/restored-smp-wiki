@@ -1,15 +1,17 @@
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import type { ComponentPropsWithoutRef, PointerEvent, ReactNode } from 'react'
 
+import { spawnBurst } from '../lib/burst'
 import { cx } from '../lib/cx'
 
 type Variant = 'primary' | 'secondary' | 'ghost'
 type Size = 'md' | 'lg'
 
 // Pixel-block buttons: notched voxel silhouette, hard bevel, dark bottom edge.
-// Hover adds a soft orange glow; click sinks the button down.
+// Hover adds a soft orange glow and a light sheen; click sinks the button down
+// and throws block shards from the click point.
 // Dark text on vivid orange gives a contrast above 7:1.
 const base =
-  'voxel inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-pixel font-bold tracking-[0.02em] transition-[background-color,color,transform,filter] duration-100 active:translate-y-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
+  'voxel btn-sheen inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-pixel font-bold tracking-[0.02em] transition-[background-color,color,transform,filter] duration-100 active:translate-y-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
 
 const variants: Record<Variant, string> = {
   primary:
@@ -30,15 +32,22 @@ type ButtonProps = Common & (({ href: string } & ComponentPropsWithoutRef<'a'>) 
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className, children, ...rest } = props
   const classes = cx(base, variants[variant], sizes[size], className)
+  const extra = rest as ComponentPropsWithoutRef<'button'>
+
+  const onPointerDown = (e: PointerEvent<HTMLElement>) => {
+    spawnBurst(e.clientX, e.clientY)
+    extra.onPointerDown?.(e as never)
+  }
+
   if ('href' in rest && rest.href !== undefined) {
     return (
-      <a className={classes} {...(rest as ComponentPropsWithoutRef<'a'>)}>
+      <a className={classes} {...(rest as ComponentPropsWithoutRef<'a'>)} onPointerDown={onPointerDown}>
         {children}
       </a>
     )
   }
   return (
-    <button type="button" className={classes} {...(rest as ComponentPropsWithoutRef<'button'>)}>
+    <button type="button" className={classes} {...extra} onPointerDown={onPointerDown}>
       {children}
     </button>
   )

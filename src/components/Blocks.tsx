@@ -145,7 +145,11 @@ function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <div className="flex flex-col gap-6">
       {blocks.map((block, i) => (
-        <Reveal key={i} delay={Math.min(i, 4) * 0.05} y={14}>
+        <Reveal
+          key={i}
+          delay={Math.min(i, 6) * 0.07}
+          variant={block.type === 'h' ? 'left' : block.type === 'callout' ? 'pop' : 'up'}
+        >
           {renderBlock(block)}
         </Reveal>
       ))}

@@ -1,4 +1,3 @@
-import { motion } from 'motion/react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -78,8 +77,9 @@ export function WikiPage({ page }: { page: Page }) {
         <img
           src={`${import.meta.env.BASE_URL}img/sunrise.jpg`}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="hero-zoom absolute inset-0 h-full w-full object-cover object-center"
         />
+        <div aria-hidden className="grid-drift absolute inset-0 opacity-60" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,16,20,0.45)_0%,rgba(14,16,20,0.78)_55%,rgba(14,16,20,0.96)_100%)]" />
         <div aria-hidden className="bg-pixel absolute inset-0 opacity-35" />
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
@@ -90,47 +90,40 @@ export function WikiPage({ page }: { page: Page }) {
           ].map((cube, i) => (
             <span
               key={i}
-              className={`animate-mc-bob absolute ${cube.color}`}
+              className={`animate-block-float absolute ${cube.color}`}
               style={{ right: cube.right, top: cube.top, width: cube.size, height: cube.size, animationDelay: cube.delay, animationDuration: cube.duration }}
             />
           ))}
         </div>
 
         <Container className="relative max-w-[1200px]">
-          <motion.nav
+          <nav
             aria-label="Fil d’Ariane"
-            initial={{ y: 6 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-2 font-pixel text-[13px] font-bold uppercase tracking-[0.14em] text-faint"
+            className="hero-snap flex items-center gap-2 font-pixel text-[13px] font-bold uppercase tracking-[0.14em] text-faint"
           >
             <a href="#/" className="transition-colors hover:text-lava">
               Accueil
             </a>
             <span aria-hidden>›</span>
             <span className="text-lava">{page.title}</span>
-          </motion.nav>
+          </nav>
 
-          <motion.h1
-            initial={{ y: 14 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 flex items-center gap-4 text-balance font-pixel text-[36px] font-bold uppercase leading-[1.04] text-pixel-shadow sm:text-[52px]"
+          <h1
+            style={{ animationDelay: '0.06s' }}
+            className="hero-snap mt-5 flex items-center gap-4 text-balance font-pixel text-[36px] font-bold uppercase leading-[1.04] text-pixel-shadow sm:text-[52px]"
           >
             <span className="hidden size-12 shrink-0 place-items-center border-2 border-accent bg-accent/20 text-accent-2 shadow-[inset_0_-3px_0_#a84300] sm:grid">
               <Icon className="size-6" />
             </span>
             {page.title}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ y: 14 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-fg [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]"
+          <p
+            style={{ animationDelay: '0.12s' }}
+            className="hero-snap mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-fg [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]"
           >
             {page.description}
-          </motion.p>
+          </p>
         </Container>
       </div>
 
