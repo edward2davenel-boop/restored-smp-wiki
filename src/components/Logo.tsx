@@ -21,7 +21,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <a href="#/" aria-label={`${brand.name} · accueil`} className={cx('group inline-flex shrink-0 items-center gap-3', className)}>
       <LogoMark className="h-12 w-auto transition-transform duration-100 group-hover:-translate-y-0.5 sm:h-[52px]" />
-      <span className="hidden font-pixel text-[21px] font-bold tracking-wide text-fg sm:inline">{brand.name}</span>
+      <span className="hidden font-pixel text-[19px] font-bold text-fg sm:inline">{brand.name}</span>
     </a>
   )
 }

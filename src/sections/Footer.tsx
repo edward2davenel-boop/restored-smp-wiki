@@ -13,17 +13,17 @@ export function Footer() {
           <div>
             <a href="#/" aria-label="Restored SMP · accueil" className="inline-flex items-center gap-3">
               <LogoMark className="h-16" />
-              <span className="font-pixel text-[22px] font-bold tracking-wide text-fg">Restored SMP</span>
+              <span className="font-pixel text-[20px] font-bold text-fg">Restored SMP</span>
             </a>
             <p className="mt-4 max-w-sm text-[14.5px] leading-relaxed text-muted">{footer.blurb}</p>
             <div className="mt-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 border-2 border-line bg-surface px-3 py-2 font-mono text-[13px] text-fg shadow-[inset_0_-3px_0_#0d0f12]">
-              <span className="font-pixel text-[13px] uppercase tracking-wide text-lava">IP</span>
+              <span className="font-pixel text-[12px] font-bold uppercase tracking-[0.14em] text-lava">IP</span>
               {server.ip}
             </div>
           </div>
           {footer.columns.map((col) => (
             <div key={col.title}>
-              <p className="font-pixel text-[15px] font-semibold uppercase tracking-wide text-lava">{col.title}</p>
+              <p className="font-pixel text-[13px] font-bold uppercase tracking-[0.16em] text-lava">{col.title}</p>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link.label}>

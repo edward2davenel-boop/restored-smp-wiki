@@ -50,7 +50,7 @@ function Callout({ tone = 'info', title, text }: { tone?: 'info' | 'warn'; title
         <Icon className="size-4.5" />
       </span>
       <div className="min-w-0">
-        {title && <p className="font-pixel text-[19px] font-semibold leading-tight tracking-wide text-fg">{title}</p>}
+        {title && <p className="font-pixel text-[18px] font-bold leading-tight text-fg">{title}</p>}
         <p className={cx('text-[15.5px] leading-relaxed text-muted', title && 'mt-1.5')}>
           <Inline text={text} />
         </p>
@@ -63,8 +63,8 @@ function renderBlock(block: Block): ReactNode {
   switch (block.type) {
     case 'h':
       return (
-        <h2 className="mt-10 flex scroll-mt-28 items-center gap-3 font-pixel text-[24px] font-semibold leading-tight tracking-wide text-fg first:mt-0 sm:text-[29px]">
-          <span aria-hidden className="h-5 w-1.5 shrink-0 bg-accent shadow-[inset_0_-2px_0_#b3490a]" />
+        <h2 className="mt-10 flex scroll-mt-28 items-center gap-3 font-pixel text-[22px] font-bold leading-tight text-fg first:mt-0 sm:text-[26px]">
+          <span aria-hidden className="h-6 w-2 shrink-0 bg-accent shadow-[inset_0_-2px_0_#b3490a]" />
           <span>
             <Inline text={block.text} />
           </span>
@@ -102,7 +102,7 @@ function renderBlock(block: Block): ReactNode {
             <thead>
               <tr className="bg-surface-2">
                 {block.head.map((cell) => (
-                  <th key={cell} className="border-b-2 border-line px-5 py-3.5 font-pixel text-[15px] font-semibold uppercase tracking-wide text-lava">
+                  <th key={cell} className="border-b-2 border-line px-5 py-3.5 font-pixel text-[13px] font-bold uppercase tracking-[0.12em] text-lava">
                     {cell}
                   </th>
                 ))}

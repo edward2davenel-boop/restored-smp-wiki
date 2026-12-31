@@ -37,7 +37,7 @@ const pageIcons: Record<string, typeof Compass> = {
 export function SidebarLinks({ current }: { current: string }) {
   return (
     <nav aria-label="Pages du wiki">
-      <p className="px-2 pb-2 pt-1 font-pixel text-[16px] font-semibold uppercase tracking-wide text-lava">Pages du wiki</p>
+      <p className="px-2 pb-2 pt-1 font-pixel text-[13px] font-bold uppercase tracking-[0.16em] text-lava">Pages du wiki</p>
       <ul className="flex flex-col gap-1">
         {pages.map((page) => {
           const Icon = pageIcons[page.slug] ?? BookOpen
@@ -102,7 +102,7 @@ export function WikiPage({ page }: { page: Page }) {
             initial={{ y: 6 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-2 font-pixel text-[15px] font-semibold uppercase tracking-wide text-faint"
+            className="flex items-center gap-2 font-pixel text-[13px] font-bold uppercase tracking-[0.14em] text-faint"
           >
             <a href="#/" className="transition-colors hover:text-lava">
               Accueil
@@ -115,7 +115,7 @@ export function WikiPage({ page }: { page: Page }) {
             initial={{ y: 14 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 flex items-center gap-4 text-balance font-pixel text-[38px] font-bold leading-[1.05] tracking-wide text-pixel-shadow sm:text-[54px]"
+            className="mt-5 flex items-center gap-4 text-balance font-pixel text-[36px] font-bold uppercase leading-[1.04] text-pixel-shadow sm:text-[52px]"
           >
             <span className="hidden size-12 shrink-0 place-items-center border-2 border-accent bg-accent/20 text-accent-2 shadow-[inset_0_-3px_0_#a84300] sm:grid">
               <Icon className="size-6" />
@@ -143,7 +143,7 @@ export function WikiPage({ page }: { page: Page }) {
                 <div className="voxel bg-surface p-3 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e]">
                   <a href="#/" aria-label="Restored SMP · accueil" className="mb-3 flex items-center justify-center gap-2.5 border-b-2 border-line px-2 pb-3 pt-2">
                     <LogoMark className="h-12 w-auto" />
-                    <span className="font-pixel text-[18px] font-bold leading-tight tracking-wide text-fg">Restored SMP</span>
+                    <span className="font-pixel text-[17px] font-bold leading-tight text-fg">Restored SMP</span>
                   </a>
                   <SidebarLinks current={page.slug} />
                 </div>
@@ -164,7 +164,7 @@ export function WikiPage({ page }: { page: Page }) {
                         <ArrowLeft className="size-4" />
                       </span>
                       <span className="text-[15px] font-semibold text-fg">
-                        <span className="block font-pixel text-[15px] uppercase tracking-wide text-lava">Précédent</span>
+                        <span className="block font-pixel text-[12.5px] font-bold uppercase tracking-[0.14em] text-lava">Précédent</span>
                         {prev.title}
                       </span>
                     </a>
@@ -177,7 +177,7 @@ export function WikiPage({ page }: { page: Page }) {
                       className="voxel group flex items-center justify-end gap-3 bg-surface p-4 text-right shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-[transform,box-shadow] duration-100 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
                     >
                       <span className="text-[15px] font-semibold text-fg">
-                        <span className="block font-pixel text-[15px] uppercase tracking-wide text-lava">Suivant</span>
+                        <span className="block font-pixel text-[12.5px] font-bold uppercase tracking-[0.14em] text-lava">Suivant</span>
                         {next.title}
                       </span>
                       <span className="grid size-9 shrink-0 place-items-center border-2 border-line bg-surface-2 text-accent-2 transition-transform group-hover:translate-x-0.5">

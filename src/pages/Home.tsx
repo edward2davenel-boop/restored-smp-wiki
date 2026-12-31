@@ -84,7 +84,7 @@ function IpBox({ label, value }: { label: string; value: string }) {
     >
       <PixelRain burst={burst} />
       <span className="min-w-0 flex-1">
-        <span className="block font-pixel text-[14px] uppercase tracking-wide text-lava">{label}</span>
+        <span className="block font-pixel text-[12.5px] font-bold uppercase tracking-[0.14em] text-lava">{label}</span>
         <span className="mt-0.5 block break-all font-mono text-[13.5px] font-medium leading-snug text-fg sm:text-[14px]">{value}</span>
       </span>
       <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 border-2 border-line bg-bg px-2.5 py-1.5 text-[12.5px] font-bold text-accent-2 transition-colors group-hover:border-accent group-hover:text-lava">
@@ -161,9 +161,9 @@ export function Home() {
 
   const stats = [
     { label: 'Joueurs en ligne', node: <ServerStatus variant="stat" /> },
-    { label: 'Édition', node: <span className="font-pixel text-[24px] leading-none text-fg">{server.edition}</span> },
-    { label: 'Version', node: <span className="font-pixel text-[24px] leading-none text-fg">{server.version}</span> },
-    { label: 'Guides du wiki', node: <span className="font-pixel text-[26px] leading-none text-fg">{docs.length}</span> },
+    { label: 'Édition', node: <span className="font-pixel text-[23px] font-bold leading-none text-fg">{server.edition}</span> },
+    { label: 'Version', node: <span className="font-pixel text-[23px] font-bold leading-none text-fg">{server.version}</span> },
+    { label: 'Guides du wiki', node: <span className="font-pixel text-[25px] font-bold leading-none text-fg">{docs.length}</span> },
   ]
 
   return (
@@ -185,7 +185,7 @@ export function Home() {
             </p>
 
             <h1
-              className="hero-rise mt-4 text-balance font-pixel text-[34px] font-bold leading-[1.05] tracking-wide text-pixel-shadow sm:text-[46px] lg:text-[52px]"
+              className="hero-rise mt-4 text-balance font-pixel text-[31px] font-bold uppercase leading-[1.04] text-pixel-shadow sm:text-[43px] lg:text-[50px]"
               style={{ animationDelay: '0.2s' }}
             >
               {home.title} <span className="text-accent-2">{home.highlight}</span>
@@ -222,7 +222,7 @@ export function Home() {
                   key={stat.label}
                   className={`p-5 sm:p-6 ${i % 2 === 1 ? 'border-l-2 border-line' : ''} ${i >= 2 ? 'border-t-2 border-line lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l-2' : ''} ${i === 3 ? 'lg:border-l-2' : ''}`}
                 >
-                  <dt className="font-pixel text-[14px] uppercase tracking-wide text-lava">{stat.label}</dt>
+                  <dt className="font-pixel text-[12.5px] font-bold uppercase tracking-[0.14em] text-lava">{stat.label}</dt>
                   <dd className="mt-2.5">{stat.node}</dd>
                 </div>
               ))}
@@ -246,13 +246,13 @@ export function Home() {
             {home.quickstart.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.05}>
                 <li className="voxel group relative flex h-full flex-col bg-surface p-6 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-transform duration-100 hover:-translate-y-1">
-                  <span aria-hidden className="absolute right-5 top-4 font-pixel text-[38px] leading-none text-line transition-colors group-hover:text-accent/50">
+                  <span aria-hidden className="absolute right-5 top-4 font-pixel text-[34px] font-bold leading-none text-line transition-colors group-hover:text-accent/50">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span className="grid size-12 place-items-center border-2 border-accent/60 bg-accent/15 text-accent-2 transition-colors group-hover:bg-accent group-hover:text-[#1c0d02]">
                     <PixelIcon name={quickstartIcons[i] ?? 'cube'} />
                   </span>
-                  <h3 className="mt-5 font-pixel text-[22px] font-semibold leading-tight tracking-wide text-fg">{step.title}</h3>
+                  <h3 className="mt-5 font-pixel text-[19.5px] font-bold leading-tight text-fg">{step.title}</h3>
                   <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-muted">
                     {step.command === 'ip' ? (
                       <>Dans Minecraft, ouvre Multijoueur, clique sur Ajouter un serveur et colle l’adresse.</>
@@ -288,7 +288,7 @@ export function Home() {
                     <span className="grid size-12 place-items-center border-2 border-accent/60 bg-accent/15 text-accent-2 transition-colors group-hover:bg-accent group-hover:text-[#1c0d02]">
                       {Icon ? <Icon className="size-5" /> : <PixelIcon name={page.slug === 'rejoindre' ? 'compass' : 'cube'} />}
                     </span>
-                    <h3 className="mt-5 font-pixel text-[23px] font-semibold leading-tight tracking-wide text-fg">{page.title}</h3>
+                    <h3 className="mt-5 font-pixel text-[20px] font-bold leading-tight text-fg">{page.title}</h3>
                     <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-muted">
                       <Inline text={page.description} />
                     </p>
@@ -319,8 +319,8 @@ export function Home() {
               <div className="relative mx-auto w-fit">
                 <LogoMark className="h-32 w-auto sm:h-40" />
               </div>
-              <p className="relative mt-4 font-pixel text-[16px] uppercase tracking-wide text-lava">Prêt à jouer ?</p>
-              <h2 className="relative mx-auto mt-3 max-w-2xl text-balance font-pixel text-[30px] font-bold leading-[1.1] sm:text-[40px]">
+              <p className="relative mt-4 font-pixel text-[13.5px] font-bold uppercase tracking-[0.16em] text-lava">Prêt à jouer ?</p>
+              <h2 className="relative mx-auto mt-3 max-w-2xl text-balance font-pixel text-[28px] font-bold uppercase leading-[1.06] text-pixel-shadow sm:text-[38px]">
                 Rejoins Restored SMP en quelques secondes
               </h2>
               <p className="relative mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-muted">

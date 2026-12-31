@@ -9,7 +9,7 @@ type Size = 'md' | 'lg'
 // Hover adds a soft orange glow; click sinks the button down.
 // Dark text on vivid orange gives a contrast above 7:1.
 const base =
-  'voxel inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-pixel font-bold tracking-wide transition-[background-color,color,transform,filter] duration-100 active:translate-y-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
+  'voxel inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-pixel font-bold tracking-[0.02em] transition-[background-color,color,transform,filter] duration-100 active:translate-y-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
 
 const variants: Record<Variant, string> = {
   primary:
