@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Inter is served from this site (no third-party font request). */
+/* Both fonts are served from this site (no third-party request). */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -17,30 +17,52 @@
   src: url('/fonts/inter-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/pixelify-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/pixelify-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /*
-  Design tokens: black and graphite surfaces with a single vivid orange accent.
+  Design tokens built from the official Restored SMP logo:
+  vivid orange and red-orange faces, lava yellow glow, grass green and dirt
+  brown blocks, royal blue "S", on a deepslate dark background.
+  Text colours keep a contrast of 4.5:1 or more on the dark surfaces.
 */
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-pixel: 'Pixelify Sans', 'Inter', ui-monospace, monospace;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
 
-  --color-bg: #09090b;
-  --color-surface: #111113;
-  --color-surface-2: #18181b;
-  --color-ink: #fafafa;
-  --color-shadow: #000000;
-  --color-line: #27272a;
-  --color-fg: #fafafa;
-  --color-muted: #a1a1aa;
-  --color-faint: #71717a;
+  --color-bg: #0e1014;
+  --color-surface: #171b22;
+  --color-surface-2: #222733;
+  --color-ink: #ffffff;
+  --color-shadow: #050608;
+  --color-line: #3b4354;
+  --color-fg: #ffffff;
+  --color-muted: #d2cfc8;
+  --color-faint: #a8adb8;
   --color-accent: #ff7a1a;
-  --color-accent-2: #ff9d4d;
-  --color-accent-3: #ef4444;
-  --color-grass: #ff7a1a;
-  --color-dirt: #52525b;
-  --color-sky: #18181b;
+  --color-accent-2: #ffa040;
+  --color-accent-3: #e4472a;
+  --color-grass: #62b03e;
+  --color-dirt: #8a5a3a;
+  --color-sky: #171b22;
+  --color-lava: #ffc62e;
+  --color-royal: #6b66e8;
 }
 
 @layer base {
@@ -67,7 +89,7 @@
   }
   ::selection {
     background: var(--color-accent);
-    color: #140a02;
+    color: #1c0d02;
   }
   button,
   input,
@@ -76,9 +98,193 @@
     color: inherit;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-lava);
     outline-offset: 2px;
   }
+
+  /* Thin, square scrollbar in the site colours. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #4a5263 #0c0e12;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0c0e12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4a5263;
+    border: 2px solid #0c0e12;
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+  ::-webkit-scrollbar-corner {
+    background: #0c0e12;
+  }
+}
+
+@utility font-pixel {
+  font-family: var(--font-pixel);
+}
+
+/* Pixel text: crisp edges on the pixel font. */
+@utility text-pixel-shadow {
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.8);
+}
+
+/* Deepslate grid. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle pixel texture made of small squares, like a block face. */
+@utility bg-pixel {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    8px 8px;
+}
+
+/* Voxel block: notched corners (pixel silhouette) + hard bevels. */
+@utility voxel {
+  clip-path: polygon(
+    0 6px,
+    6px 6px,
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 6px),
+    0 calc(100% - 6px)
+  );
+}
+
+@keyframes mc-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes mc-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.72);
+  }
+}
+
+/* Rising embers: small squares that drift up and fade (decorative only). */
+@keyframes ember-rise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-72vh) translateX(var(--drift, 12px));
+    opacity: 0;
+  }
+}
+
+/* Slow, subtle warm glow shift behind the hero (decorative only). */
+@keyframes day-night {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* Copy IP burst: pixels that pop out and rain down. */
+@keyframes pixel-rain {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--px, 0), var(--py, 40px)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Entrance animations move blocks; they never hide text or cards. */
+@keyframes reveal-up {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(22px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-drop {
+  0% {
+    transform: translateY(-28px) scale(0.94);
+  }
+  70% {
+    transform: translateY(4px) scale(1.015);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Stepped animations in the spirit of Minecraft: motion jumps from frame to frame. */
+@utility animate-mc-bob {
+  animation: mc-bob 2.4s steps(6, end) infinite;
+}
+@utility animate-mc-pulse {
+  animation: mc-pulse 1.4s steps(2, end) infinite;
+}
+
+/* Default state is visible; the animation only runs when the block is reached. */
+@utility reveal {
+  transform: none;
+}
+.reveal.is-in {
+  animation: reveal-up 0.42s steps(6, end) both;
+}
+.hero-rise {
+  animation: hero-rise 0.45s steps(6, end) both;
+}
+.logo-drop {
+  animation: logo-drop 0.65s cubic-bezier(0.3, 1.25, 0.5, 1) both;
 }
 
 @utility text-balance {
@@ -86,14 +292,6 @@
 }
 @utility text-pretty {
   text-wrap: pretty;
-}
-
-/* Fine grid used behind hero and page headers. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
 }
 
 /* Respect the system setting "reduce motion": no smooth scroll, no decorative
@@ -109,5 +307,19 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .ember,
+  .day-night-layer {
+    display: none !important;
+  }
+}
+
+/* Lighter backdrop on small screens: fewer particles, no day/night layer. */
+@media (max-width: 640px) {
+  .ember:nth-child(n + 7) {
+    display: none;
+  }
+  .day-night-layer {
+    animation: none;
   }
 }

@@ -60,9 +60,9 @@ export function ServerStatus({ className, variant = 'pill' }: { className?: stri
   if (variant === 'stat') {
     return (
       <div aria-live="polite" className={cx('flex flex-col gap-1', className)}>
-        <span className="text-[26px] font-bold leading-none tracking-tight text-fg">{value}</span>
+        <span className="font-pixel text-[28px] font-bold leading-none tracking-wide text-fg">{value}</span>
         <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted">
-          <span aria-hidden className={cx('size-1.5 rounded-full', dot, status?.online && 'animate-pulse')} />
+          <span aria-hidden className={cx('size-2', dot, status?.online && 'animate-mc-pulse')} />
           {status?.online === true && status.players !== null ? 'en ligne' : text}
         </span>
       </div>
@@ -73,11 +73,11 @@ export function ServerStatus({ className, variant = 'pill' }: { className?: stri
     <span
       aria-live="polite"
       className={cx(
-        'inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.04] px-3 py-1.5 text-[12.5px] font-medium text-muted',
+        'inline-flex items-center gap-2 border-2 border-line bg-surface px-3 py-1.5 text-[12.5px] font-medium text-muted',
         className,
       )}
     >
-      <span aria-hidden className={cx('size-1.5 rounded-full', dot, status?.online && 'animate-pulse')} />
+      <span aria-hidden className={cx('size-2', dot, status?.online && 'animate-mc-pulse')} />
       {text}
     </span>
   )

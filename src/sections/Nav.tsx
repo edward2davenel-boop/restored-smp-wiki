@@ -30,7 +30,7 @@ export function Nav({ current }: { current: string }) {
     : { label: 'Rejoindre le serveur', href: '#/rejoindre', external: false }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-bg/80 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-line bg-bg/95 backdrop-blur-sm">
       <Container className="flex h-16 max-w-[1200px] items-center justify-between gap-4">
         <Logo />
         <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 lg:flex">
@@ -42,14 +42,14 @@ export function Nav({ current }: { current: string }) {
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 className={cx(
-                  'relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2.5 text-[13.5px] font-medium transition-colors xl:px-3',
-                  active ? 'text-fg' : 'text-muted hover:bg-white/[0.05] hover:text-fg',
+                  'relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2.5 text-[13.5px] font-semibold transition-colors xl:px-3',
+                  active ? 'text-[#160a02]' : 'text-muted hover:bg-surface hover:text-fg',
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-lg border border-accent/25 bg-accent/10"
+                    className="absolute inset-0 -z-10 rounded-none bg-accent shadow-[inset_0_2px_0_#ffa64f,inset_0_-3px_0_#b3490a]"
                     transition={{ type: 'spring', stiffness: 500, damping: 36 }}
                   />
                 )}
@@ -114,8 +114,8 @@ export function Nav({ current }: { current: string }) {
                       className={cx(
                         'flex h-12 items-center rounded-xl border px-3.5 text-[15px] font-medium transition-colors',
                         current === link.slug
-                          ? 'border-accent/40 bg-accent/10 text-accent'
-                          : 'border-line bg-surface text-muted hover:text-fg',
+                          ? 'border-accent bg-accent text-[#160a02]'
+                          : 'border-line bg-surface text-muted hover:border-white/25 hover:text-fg',
                       )}
                     >
                       {link.label}

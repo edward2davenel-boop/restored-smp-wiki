@@ -1,32 +1,18 @@
 import { AnimatePresence, motion } from 'motion/react'
-import {
-  ArrowRight,
-  BookOpen,
-  Check,
-  Compass,
-  Copy,
-  Gamepad2,
-  HelpCircle,
-  MessageCircle,
-  ScrollText,
-  Server,
-  ShoppingBag,
-  Terminal,
-  ThumbsUp,
-  Users,
-} from 'lucide-react'
+import { ArrowRight, Check, Copy, Gamepad2, HelpCircle, MessageCircle, ScrollText, ShoppingBag, Terminal, ThumbsUp, Users } from 'lucide-react'
 import { useState } from 'react'
 
 import { Inline } from '../components/Blocks'
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
+import { LogoMark } from '../components/Logo'
+import { PixelIcon } from '../components/PixelIcons'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { ServerStatus } from '../components/ServerStatus'
 import { home, pages, server } from '../content'
 
-const pageIcons: Record<string, typeof Compass> = {
-  rejoindre: Compass,
+const pageIcons: Record<string, typeof ScrollText> = {
   regles: ScrollText,
   commandes: Terminal,
   gameplay: Gamepad2,
@@ -37,68 +23,133 @@ const pageIcons: Record<string, typeof Compass> = {
   discord: MessageCircle,
 }
 
-const quickstartIcons = [MessageCircle, Server, ScrollText, Compass]
+const quickstartIcons = ['chat', 'server', 'scroll', 'compass']
 
-const heroContainer = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
-}
-
-const heroItem = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const } },
+// Tiny pixel squares that burst and rain when the IP is copied.
+function PixelRain({ burst }: { burst: number }) {
+  if (!burst) return null
+  const pixels = Array.from({ length: 16 }, (_, i) => {
+    const angle = (i / 16) * Math.PI * 2
+    return {
+      i,
+      px: `${Math.round(Math.cos(angle) * (18 + (i % 4) * 8))}px`,
+      py: `${Math.round(22 + Math.sin(angle) * 14 + (i % 3) * 10)}px`,
+      color: i % 3 === 0 ? '#ffc62e' : i % 3 === 1 ? '#ff7a1a' : '#ff9a45',
+      delay: `${(i % 4) * 18}ms`,
+    }
+  })
+  return (
+    <span aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 z-10">
+      {pixels.map((p) => (
+        <span
+          key={`${burst}-${p.i}`}
+          className="absolute size-[5px]"
+          style={{
+            background: p.color,
+            animation: `pixel-rain 620ms steps(7, end) ${p.delay} forwards`,
+            ['--px' as string]: p.px,
+            ['--py' as string]: p.py,
+          }}
+        />
+      ))}
+    </span>
+  )
 }
 
 function useCopy(value: string) {
   const [copied, setCopied] = useState(false)
+  const [burst, setBurst] = useState(0)
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value)
       setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
+      setBurst((b) => b + 1)
+      window.setTimeout(() => setCopied(false), 1900)
     } catch {
       setCopied(false)
     }
   }
-  return { copied, copy }
+  return { copied, burst, copy }
 }
 
-function CopyIcon({ copied }: { copied: boolean }) {
-  return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.span
-        key={copied ? 'check' : 'copy'}
-        className="inline-flex"
-        initial={{ scale: 0.4, opacity: 0, rotate: -30 }}
-        animate={{ scale: 1, opacity: 1, rotate: 0 }}
-        exit={{ scale: 0.4, opacity: 0, rotate: 30 }}
-        transition={{ duration: 0.14 }}
-      >
-        {copied ? <Check className="size-4 text-accent" /> : <Copy className="size-4 text-faint group-hover:text-fg" />}
-      </motion.span>
-    </AnimatePresence>
-  )
-}
-
-function IpBox({ label, value, display }: { label: string; value: string; display?: string }) {
-  const { copied, copy } = useCopy(value)
+function IpBox({ label, value }: { label: string; value: string }) {
+  const { copied, burst, copy } = useCopy(value)
   return (
     <motion.button
       type="button"
       onClick={copy}
       title="Copier l’adresse du serveur"
-      whileTap={{ scale: 0.98 }}
-      className="group flex min-h-[62px] min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left backdrop-blur-md transition-colors hover:border-accent/50 hover:bg-white/[0.07]"
+      whileTap={{ y: 2 }}
+      className="voxel group relative flex min-h-[68px] min-w-0 items-center gap-3 bg-surface px-4 py-3 text-left shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-colors hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
     >
+      <PixelRain burst={burst} />
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{label}</span>
-        <span className="mt-0.5 block break-all font-mono text-[13px] font-medium leading-snug text-fg sm:text-[13.5px]">{display ?? value}</span>
+        <span className="block font-pixel text-[14px] uppercase tracking-wide text-lava">{label}</span>
+        <span className="mt-0.5 block break-all font-mono text-[13.5px] font-medium leading-snug text-fg sm:text-[14px]">{value}</span>
       </span>
-      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-line bg-bg/50 px-2.5 py-1.5 text-[12.5px] font-semibold text-accent transition-colors group-hover:border-accent/40">
-        <CopyIcon copied={copied} />
-        {copied ? 'Copié' : 'Copier'}
+      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 border-2 border-line bg-bg px-2.5 py-1.5 text-[12.5px] font-bold text-accent-2 transition-colors group-hover:border-accent group-hover:text-lava">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={copied ? 'check' : 'copy'}
+            className="inline-flex"
+            initial={{ scale: 0.4 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0.4 }}
+            transition={{ duration: 0.12 }}
+          >
+            {copied ? <Check className="size-4 text-lava" /> : <Copy className="size-4" />}
+          </motion.span>
+        </AnimatePresence>
+        {copied ? 'IP copiée' : 'Copier'}
       </span>
     </motion.button>
+  )
+}
+
+// Decorative background: the real server screenshot stays clearly visible,
+// with a dark gradient for legibility plus pixel blocks and square embers.
+function HeroBackdrop() {
+  const embers = Array.from({ length: 12 }, (_, i) => ({
+    i,
+    left: `${(i * 8.1 + 4) % 100}%`,
+    size: i % 3 === 0 ? 5 : i % 3 === 1 ? 3 : 4,
+    delay: `${(i * 1.15) % 9}s`,
+    duration: `${9 + (i % 5) * 1.6}s`,
+    drift: `${i % 2 === 0 ? 24 : -20}px`,
+    color: i % 4 === 0 ? '#ffc62e' : i % 4 === 1 ? '#ff7a1a' : '#ff9a45',
+  }))
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <img
+        src={`${import.meta.env.BASE_URL}img/sunset.jpg`}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      {/* Readability gradient: light at the top so the screenshot shows, dark behind the text */}
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,16,20,0.25)_0%,rgba(14,16,20,0.55)_45%,rgba(14,16,20,0.94)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(14,16,20,0.25)_0%,rgba(14,16,20,0.55)_70%,rgba(14,16,20,0.85)_100%)]" />
+      {/* Subtle warm cycle */}
+      <div
+        className="day-night-layer absolute inset-0 bg-[radial-gradient(ellipse_at_70%_25%,rgba(255,198,46,0.22)_0%,transparent_55%)]"
+        style={{ animation: 'day-night 24s ease-in-out infinite' }}
+      />
+      <div className="bg-pixel absolute inset-0 opacity-30" />
+      {embers.map((e) => (
+        <span
+          key={e.i}
+          className="ember absolute bottom-[-12px] block"
+          style={{
+            left: e.left,
+            width: e.size,
+            height: e.size,
+            background: e.color,
+            opacity: 0,
+            animation: `ember-rise ${e.duration} steps(9, end) ${e.delay} infinite`,
+            ['--drift' as string]: e.drift,
+          }}
+        />
+      ))}
+    </div>
   )
 }
 
@@ -110,80 +161,68 @@ export function Home() {
 
   const stats = [
     { label: 'Joueurs en ligne', node: <ServerStatus variant="stat" /> },
-    { label: 'Édition', node: <span className="text-[26px] font-bold leading-none tracking-tight text-fg">{server.edition}</span> },
-    { label: 'Version', node: <span className="text-[26px] font-bold leading-none tracking-tight text-fg">{server.version}</span> },
-    { label: 'Pages du wiki', node: <span className="text-[26px] font-bold leading-none tracking-tight text-fg">{docs.length}</span> },
+    { label: 'Édition', node: <span className="font-pixel text-[24px] leading-none text-fg">{server.edition}</span> },
+    { label: 'Version', node: <span className="font-pixel text-[24px] leading-none text-fg">{server.version}</span> },
+    { label: 'Guides du wiki', node: <span className="font-pixel text-[26px] leading-none text-fg">{docs.length}</span> },
   ]
 
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden pt-16">
-        <img
-          src={`${import.meta.env.BASE_URL}img/sunset.jpg`}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-60"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(9,9,11,0.35)_0%,rgba(9,9,11,0.82)_55%,#09090b_100%)]"
-        />
-        <div aria-hidden className="bg-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[-20%] h-[520px] w-[820px] max-w-none -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]"
-        />
+        <HeroBackdrop />
 
-        <Container className="relative max-w-[1200px] pb-16 pt-20 sm:pb-20 sm:pt-28">
-          <motion.div variants={heroContainer} initial="hidden" animate="show" className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <motion.p
-              variants={heroItem}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-1.5 text-[13px] font-medium text-fg backdrop-blur-md"
-            >
-              <span className="size-1.5 animate-pulse rounded-full bg-accent" />
+        <Container className="relative pb-12 pt-6 sm:pb-16 sm:pt-10">
+          {/* Official logo, large and untouched */}
+          <div className="logo-drop mx-auto w-fit">
+            <LogoMark className="h-36 w-auto sm:h-48 lg:h-52" />
+          </div>
+
+          <div className="mx-auto mt-4 flex max-w-3xl flex-col items-center text-center">
+            <p className="hero-rise inline-flex items-center gap-2 border-2 border-line bg-bg/85 px-3.5 py-1.5 text-[13px] font-semibold text-fg" style={{ animationDelay: '0.12s' }}>
+              <span className="animate-mc-pulse size-2 bg-lava" />
               {home.badge}
-            </motion.p>
+            </p>
 
-            <motion.h1
-              variants={heroItem}
-              className="mt-6 text-balance text-[42px] font-bold leading-[1.03] tracking-[-0.035em] sm:text-[62px] lg:text-[72px]"
+            <h1
+              className="hero-rise mt-4 text-balance font-pixel text-[34px] font-bold leading-[1.05] tracking-wide text-pixel-shadow sm:text-[46px] lg:text-[52px]"
+              style={{ animationDelay: '0.2s' }}
             >
-              {home.title} <span className="bg-gradient-to-r from-accent via-accent-2 to-accent bg-clip-text text-transparent">{home.highlight}</span>
-            </motion.h1>
+              {home.title} <span className="text-accent-2">{home.highlight}</span>
+            </h1>
 
-            <motion.p variants={heroItem} className="mt-6 max-w-2xl text-pretty text-[17px] leading-relaxed text-muted sm:text-[19px]">
+            <p
+              className="hero-rise mt-4 max-w-2xl text-pretty text-[16.5px] leading-relaxed text-fg sm:text-[17.5px] [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]"
+              style={{ animationDelay: '0.28s' }}
+            >
               {home.description}
-            </motion.p>
+            </p>
 
-            <motion.div variants={heroItem} className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+            <div className="hero-rise mt-5 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row" style={{ animationDelay: '0.36s' }}>
               <Button size="lg" href={home.primary.href}>
                 {home.primary.label}
                 <ArrowRight />
               </Button>
               <Button size="lg" variant="secondary" href={home.secondary.href}>
-                {home.secondary.label}
+                Lire les règles
               </Button>
-            </motion.div>
+            </div>
 
-            <motion.div variants={heroItem} className="mt-10 grid w-full gap-3 sm:grid-cols-2">
+            <div className="hero-rise mt-6 grid w-full gap-3 sm:grid-cols-2" style={{ animationDelay: '0.44s' }}>
               <IpBox label="Adresse Java" value={server.ip} />
-              <IpBox
-                label="Adresse Bedrock"
-                value={`${server.bedrock.ip}:${server.bedrock.port}`}
-                display={`${server.bedrock.ip}:${server.bedrock.port}`}
-              />
-            </motion.div>
-          </motion.div>
+              <IpBox label="Adresse Bedrock" value={`${server.bedrock.ip}:${server.bedrock.port}`} />
+            </div>
+          </div>
 
           {/* Stats strip */}
-          <Reveal delay={0.25} y={22} className="mt-16">
-            <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-white/10 bg-bg/70 backdrop-blur-md lg:grid-cols-4">
+          <Reveal delay={0.1} className="mt-8">
+            <dl className="voxel grid grid-cols-2 bg-surface shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] lg:grid-cols-4">
               {stats.map((stat, i) => (
                 <div
                   key={stat.label}
-                  className={`p-5 sm:p-6 ${i % 2 === 1 ? 'border-l border-white/[0.07]' : ''} ${i >= 2 ? 'border-t border-white/[0.07] lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''} ${i === 3 ? 'lg:border-l' : ''}`}
+                  className={`p-5 sm:p-6 ${i % 2 === 1 ? 'border-l-2 border-line' : ''} ${i >= 2 ? 'border-t-2 border-line lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l-2' : ''} ${i === 3 ? 'lg:border-l-2' : ''}`}
                 >
-                  <dt className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-faint">{stat.label}</dt>
+                  <dt className="font-pixel text-[14px] uppercase tracking-wide text-lava">{stat.label}</dt>
                   <dd className="mt-2.5">{stat.node}</dd>
                 </div>
               ))}
@@ -192,65 +231,68 @@ export function Home() {
         </Container>
       </section>
 
-      {/* Quickstart */}
-      <section className="py-16 sm:py-24">
-        <Container className="max-w-[1200px]">
+      {/* Quickstart, on a second real server screenshot */}
+      <section className="relative border-t-2 border-line py-16 sm:py-24">
+        <img
+          src={`${import.meta.env.BASE_URL}img/sunrise.jpg`}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,16,20,0.88)_0%,rgba(14,16,20,0.78)_50%,rgba(14,16,20,0.92)_100%)]" />
+        <div aria-hidden className="bg-pixel absolute inset-0 opacity-25" />
+        <Container className="relative max-w-[1200px]">
           <SectionHeading align="left" eyebrow="Démarrage rapide" title="Bien démarrer sur le serveur" />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {home.quickstart.map((step, i) => {
-              const Icon = quickstartIcons[i] ?? Compass
-              return (
-                <Reveal key={step.title} delay={i * 0.08}>
-                  <li className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-accent/50">
-                    <span aria-hidden className="absolute right-5 top-4 text-[42px] font-bold leading-none tracking-tighter text-white/[0.06] transition-colors group-hover:text-accent/15">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="grid size-11 place-items-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-[#160a02]">
-                      <Icon className="size-5" />
-                    </span>
-                    <h3 className="mt-5 text-[18px] font-bold leading-snug tracking-tight text-fg">{step.title}</h3>
-                    <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-muted">
-                      {step.command === 'ip' ? (
-                        <>Dans Minecraft, ouvre Multijoueur, clique sur Ajouter un serveur et colle l’adresse.</>
-                      ) : (
-                        <>
-                          {step.text.split(step.command)[0]}
-                          <code className="rounded-md border border-line bg-white/[0.05] px-1.5 py-0.5 font-mono text-[0.86em] font-medium text-accent-2">{step.command}</code>
-                          {step.text.split(step.command)[1]}
-                        </>
-                      )}
-                    </p>
-                  </li>
-                </Reveal>
-              )
-            })}
+            {home.quickstart.map((step, i) => (
+              <Reveal key={step.title} delay={i * 0.05}>
+                <li className="voxel group relative flex h-full flex-col bg-surface p-6 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-transform duration-100 hover:-translate-y-1">
+                  <span aria-hidden className="absolute right-5 top-4 font-pixel text-[38px] leading-none text-line transition-colors group-hover:text-accent/50">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="grid size-12 place-items-center border-2 border-accent/60 bg-accent/15 text-accent-2 transition-colors group-hover:bg-accent group-hover:text-[#1c0d02]">
+                    <PixelIcon name={quickstartIcons[i] ?? 'cube'} />
+                  </span>
+                  <h3 className="mt-5 font-pixel text-[22px] font-semibold leading-tight tracking-wide text-fg">{step.title}</h3>
+                  <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-muted">
+                    {step.command === 'ip' ? (
+                      <>Dans Minecraft, ouvre Multijoueur, clique sur Ajouter un serveur et colle l’adresse.</>
+                    ) : (
+                      <>
+                        {step.text.split(step.command)[0]}
+                        <code className="border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[0.86em] font-medium text-lava">{step.command}</code>
+                        {step.text.split(step.command)[1]}
+                      </>
+                    )}
+                  </p>
+                </li>
+              </Reveal>
+            ))}
           </ol>
         </Container>
       </section>
 
       {/* Wiki pages */}
-      <section className="relative border-y border-white/[0.06] bg-surface/50 py-16 sm:py-24">
-        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      <section className="relative border-t-2 border-line bg-bg py-16 sm:py-24">
+        <div aria-hidden className="bg-pixel absolute inset-0 opacity-40" />
         <Container className="relative max-w-[1200px]">
           <SectionHeading align="left" eyebrow="Explorer le wiki" title="Tous les guides du serveur" />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {docs.map((page, i) => {
-              const Icon = pageIcons[page.slug] ?? BookOpen
+              const Icon = pageIcons[page.slug]
               return (
-                <Reveal key={page.slug} delay={(i % 3) * 0.08}>
+                <Reveal key={page.slug} delay={(i % 3) * 0.05}>
                   <a
                     href={`#/${page.slug}`}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg p-6 transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-accent/50"
+                    className="voxel group relative flex h-full flex-col bg-surface p-6 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-transform duration-100 hover:-translate-y-1"
                   >
-                    <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/0 to-transparent transition-colors group-hover:via-accent/70" />
-                    <span className="grid size-11 place-items-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-[#160a02]">
-                      <Icon className="size-5" />
+                    <span className="grid size-12 place-items-center border-2 border-accent/60 bg-accent/15 text-accent-2 transition-colors group-hover:bg-accent group-hover:text-[#1c0d02]">
+                      {Icon ? <Icon className="size-5" /> : <PixelIcon name={page.slug === 'rejoindre' ? 'compass' : 'cube'} />}
                     </span>
-                    <h3 className="mt-5 text-[19px] font-bold leading-snug tracking-tight text-fg">{page.title}</h3>
+                    <h3 className="mt-5 font-pixel text-[23px] font-semibold leading-tight tracking-wide text-fg">{page.title}</h3>
                     <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-muted">
                       <Inline text={page.description} />
                     </p>
-                    <span className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent">
+                    <span className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-bold text-accent-2">
                       Lire la page
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </span>
@@ -263,34 +305,33 @@ export function Home() {
       </section>
 
       {/* Closing CTA */}
-      <section className="py-16 sm:py-24">
-        <Container className="max-w-[1200px]">
+      <section className="relative overflow-hidden border-t-2 border-line py-16 sm:py-24">
+        <img
+          src={`${import.meta.env.BASE_URL}img/sunset.jpg`}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,16,20,0.82)_0%,rgba(20,12,6,0.9)_100%)]" />
+        <Container className="relative max-w-[1200px]">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-br from-[#1c1108] via-surface to-bg px-6 py-12 text-center sm:px-12 sm:py-16">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[600px] max-w-none -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-[100px]"
-              />
-              <div className="relative">
-                <p className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-accent">Prêt à jouer ?</p>
-                <h2 className="mx-auto mt-3 max-w-2xl text-balance text-[30px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[40px]">
-                  Rejoins Restored SMP en quelques secondes
-                </h2>
-                <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-muted sm:text-[17px]">
-                  Copie l’adresse du serveur, lance Minecraft en version {server.version} et retrouve les autres joueurs au spawn.
-                </p>
-                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                  <IpBox label="Adresse Java" value={server.ip} />
-                  <Button
-                    size="lg"
-                    variant="secondary"
-                    href={cta.href}
-                    {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                  >
-                    {cta.label}
-                    <ArrowRight />
-                  </Button>
-                </div>
+            <div className="voxel relative overflow-hidden bg-[#1a1207]/95 px-6 py-12 text-center shadow-[inset_0_0_0_3px_#ff7a1a,inset_0_-5px_0_#8a3300] sm:px-12 sm:py-16">
+              <div aria-hidden className="bg-pixel absolute inset-0 opacity-40" />
+              <div className="relative mx-auto w-fit">
+                <LogoMark className="h-32 w-auto sm:h-40" />
+              </div>
+              <p className="relative mt-4 font-pixel text-[16px] uppercase tracking-wide text-lava">Prêt à jouer ?</p>
+              <h2 className="relative mx-auto mt-3 max-w-2xl text-balance font-pixel text-[30px] font-bold leading-[1.1] sm:text-[40px]">
+                Rejoins Restored SMP en quelques secondes
+              </h2>
+              <p className="relative mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-muted">
+                Copie l’adresse du serveur, lance Minecraft en version {server.version} et retrouve les autres joueurs au spawn.
+              </p>
+              <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <IpBox label="Adresse Java" value={server.ip} />
+                <Button size="lg" variant="secondary" href={cta.href} {...(cta.external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                  {cta.label}
+                  <ArrowRight />
+                </Button>
               </div>
             </div>
           </Reveal>

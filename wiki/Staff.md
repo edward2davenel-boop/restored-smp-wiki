@@ -1,15 +1,11 @@
 # Staff
 
-> **Contenu provisoire** : remplace les noms et rôles ci-dessous dans `src/content.ts`.
-
 ## L'équipe
 
 | Rôle | Pseudo | Contact |
 | --- | --- | --- |
-| Fondateur · Administrateur | À compléter | Discord |
-| Modérateur | À compléter | Discord |
-| Helper | À compléter | Discord |
-| Builder | À compléter | Discord |
+| Owner | _MrSteve__ | Discord |
+| Sys Admin | Exilie | Discord |
 
 ## Rejoindre l'équipe
 

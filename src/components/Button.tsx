@@ -5,19 +5,23 @@ import { cx } from '../lib/cx'
 type Variant = 'primary' | 'secondary' | 'ghost'
 type Size = 'md' | 'lg'
 
+// Pixel-block buttons: notched voxel silhouette, hard bevel, dark bottom edge.
+// Hover adds a soft orange glow; click sinks the button down.
+// Dark text on vivid orange gives a contrast above 7:1.
 const base =
-  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold tracking-tight transition-[background-color,color,border-color,transform,box-shadow] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
+  'voxel inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-pixel font-bold tracking-wide transition-[background-color,color,transform,filter] duration-100 active:translate-y-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-accent text-[#160a02] shadow-[0_10px_30px_-12px_rgba(255,122,26,0.75)] hover:bg-accent-2 hover:shadow-[0_14px_36px_-12px_rgba(255,122,26,0.85)]',
-  secondary: 'border border-line bg-white/[0.04] text-fg hover:border-white/20 hover:bg-white/[0.08]',
+    'bg-accent text-[#1c0d02] shadow-[inset_0_3px_0_#ffb266,inset_0_-4px_0_#a84300,inset_3px_0_0_#ff9848,inset_-3px_0_0_#d45c10] hover:bg-accent-2 hover:drop-shadow-[0_0_12px_rgba(255,122,26,0.65)] active:shadow-[inset_0_2px_0_#a84300,inset_0_0_0_#a84300]',
+  secondary:
+    'bg-surface-2 text-fg shadow-[inset_0_3px_0_#4a5366,inset_0_-4px_0_#0d0f12,inset_3px_0_0_#39414f,inset_-3px_0_0_#1a1e27] hover:text-lava hover:drop-shadow-[0_0_10px_rgba(255,122,26,0.4)] active:shadow-[inset_0_2px_0_#0d0f12,inset_0_0_0_#0d0f12]',
   ghost: 'text-muted hover:text-fg',
 }
 
 const sizes: Record<Size, string> = {
   md: 'h-11 px-5 text-[15px]',
-  lg: 'h-12 px-6 text-[15.5px]',
+  lg: 'h-13 px-6 text-[17px]',
 }
 
 type Common = { variant?: Variant; size?: Size; className?: string; children: ReactNode }

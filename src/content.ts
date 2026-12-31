@@ -401,21 +401,13 @@ export const pages: Page[] = [
     title: 'Staff',
     description: 'L’équipe qui gère Restored SMP et comment la contacter.',
     blocks: [
-      {
-        type: 'callout',
-        tone: 'warn',
-        title: 'Contenu provisoire',
-        text: 'Remplace les noms et rôles ci-dessous par ceux de la vraie équipe dans `src/content.ts`.',
-      },
       { type: 'h', text: 'L’équipe' },
       {
         type: 'table',
         head: ['Rôle', 'Pseudo', 'Contact'],
         rows: [
-          ['Fondateur · Administrateur', 'À compléter', 'Discord'],
-          ['Modérateur', 'À compléter', 'Discord'],
-          ['Helper', 'À compléter', 'Discord'],
-          ['Builder', 'À compléter', 'Discord'],
+          ['Owner', '_MrSteve__', 'Discord'],
+          ['Sys Admin', 'Exilie', 'Discord'],
         ],
       },
       { type: 'h', text: 'Rejoindre l’équipe' },

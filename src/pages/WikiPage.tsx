@@ -16,6 +16,7 @@ import {
 
 import { Blocks } from '../components/Blocks'
 import { Container } from '../components/Container'
+import { LogoMark } from '../components/Logo'
 import { Reveal } from '../components/Reveal'
 import { pages, type Page } from '../content'
 import { cx } from '../lib/cx'
@@ -36,8 +37,8 @@ const pageIcons: Record<string, typeof Compass> = {
 export function SidebarLinks({ current }: { current: string }) {
   return (
     <nav aria-label="Pages du wiki">
-      <p className="px-3 pb-2 pt-1 text-[11.5px] font-bold uppercase tracking-[0.16em] text-faint">Pages du wiki</p>
-      <ul className="flex flex-col gap-0.5">
+      <p className="px-2 pb-2 pt-1 font-pixel text-[16px] font-semibold uppercase tracking-wide text-lava">Pages du wiki</p>
+      <ul className="flex flex-col gap-1">
         {pages.map((page) => {
           const Icon = pageIcons[page.slug] ?? BookOpen
           const active = page.slug === current
@@ -47,11 +48,13 @@ export function SidebarLinks({ current }: { current: string }) {
                 href={page.slug === 'accueil' ? '#/' : `#/${page.slug}`}
                 aria-current={active ? 'page' : undefined}
                 className={cx(
-                  'flex h-10 items-center gap-2.5 rounded-lg px-3 text-[14px] font-medium transition-colors',
-                  active ? 'bg-accent text-[#160a02]' : 'text-muted hover:bg-white/[0.05] hover:text-fg',
+                  'flex h-10 items-center gap-2.5 px-3 text-[14px] font-medium transition-[background-color,color,transform] duration-100',
+                  active
+                    ? 'bg-accent text-[#1c0d02] shadow-[inset_0_2px_0_#ffb266,inset_0_-3px_0_#a84300]'
+                    : 'text-muted hover:bg-surface-2 hover:text-fg active:translate-y-[1px]',
                 )}
               >
-                <Icon className={cx('size-4 shrink-0', active ? 'text-[#160a02]' : 'text-accent')} />
+                <Icon className={cx('size-4 shrink-0', active ? 'text-[#1c0d02]' : 'text-accent-2')} />
                 {page.title}
               </a>
             </li>
@@ -70,106 +73,124 @@ export function WikiPage({ page }: { page: Page }) {
 
   return (
     <div className="relative pt-16">
-      <div className="relative overflow-hidden border-b border-white/[0.06] pb-12 pt-14 sm:pb-16 sm:pt-20">
+      {/* Page header: real server screenshot behind pixel title */}
+      <div className="relative overflow-hidden border-b-2 border-line pb-12 pt-12 sm:pb-16 sm:pt-16">
         <img
           src={`${import.meta.env.BASE_URL}img/sunrise.jpg`}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-30"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-bg/70 via-bg/85 to-bg" />
-        <div aria-hidden className="bg-grid absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_top_left,black_10%,transparent_65%)]" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute right-0 top-0 h-[320px] w-[520px] max-w-none rounded-full bg-accent/15 blur-[110px]"
-        />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,16,20,0.45)_0%,rgba(14,16,20,0.78)_55%,rgba(14,16,20,0.96)_100%)]" />
+        <div aria-hidden className="bg-pixel absolute inset-0 opacity-35" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
+          {[
+            { right: '10%', top: '22%', size: 16, delay: '0s', duration: '2.6s', color: 'bg-accent' },
+            { right: '20%', top: '58%', size: 10, delay: '.5s', duration: '3s', color: 'bg-lava' },
+            { right: '6%', top: '70%', size: 12, delay: '.9s', duration: '2.8s', color: 'bg-[#4c4f57]' },
+          ].map((cube, i) => (
+            <span
+              key={i}
+              className={`animate-mc-bob absolute ${cube.color}`}
+              style={{ right: cube.right, top: cube.top, width: cube.size, height: cube.size, animationDelay: cube.delay, animationDuration: cube.duration }}
+            />
+          ))}
+        </div>
+
         <Container className="relative max-w-[1200px]">
           <motion.nav
             aria-label="Fil d’Ariane"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-2 text-[13px] font-medium text-faint"
+            initial={{ y: 6 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center gap-2 font-pixel text-[15px] font-semibold uppercase tracking-wide text-faint"
           >
-            <a href="#/" className="transition-colors hover:text-fg">
+            <a href="#/" className="transition-colors hover:text-lava">
               Accueil
             </a>
-            <span aria-hidden>/</span>
-            <span className="text-muted">{page.title}</span>
+            <span aria-hidden>›</span>
+            <span className="text-lava">{page.title}</span>
           </motion.nav>
 
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 flex items-center gap-4 text-balance text-[36px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[52px]"
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 flex items-center gap-4 text-balance font-pixel text-[38px] font-bold leading-[1.05] tracking-wide text-pixel-shadow sm:text-[54px]"
           >
-            <span className="hidden size-12 shrink-0 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-accent sm:grid">
+            <span className="hidden size-12 shrink-0 place-items-center border-2 border-accent bg-accent/20 text-accent-2 shadow-[inset_0_-3px_0_#a84300] sm:grid">
               <Icon className="size-6" />
             </span>
             {page.title}
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-muted"
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-fg [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]"
           >
             {page.description}
           </motion.p>
         </Container>
       </div>
 
-      <Container className="max-w-[1200px] py-12 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-[248px_1fr] md:gap-12">
-          <aside className="hidden md:block">
-            <div className="sticky top-24">
-              <div className="rounded-2xl border border-line bg-surface p-3">
-                <SidebarLinks current={page.slug} />
+      <div className="relative">
+        <div aria-hidden className="bg-pixel pointer-events-none absolute inset-0 opacity-30" />
+        <Container className="relative max-w-[1200px] py-12 sm:py-16">
+          <div className="grid gap-10 md:grid-cols-[248px_1fr] md:gap-12">
+            <aside className="hidden md:block">
+              <div className="sticky top-24">
+                <div className="voxel bg-surface p-3 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e]">
+                  <a href="#/" aria-label="Restored SMP · accueil" className="mb-3 flex items-center justify-center gap-2.5 border-b-2 border-line px-2 pb-3 pt-2">
+                    <LogoMark className="h-12 w-auto" />
+                    <span className="font-pixel text-[18px] font-bold leading-tight tracking-wide text-fg">Restored SMP</span>
+                  </a>
+                  <SidebarLinks current={page.slug} />
+                </div>
               </div>
-            </div>
-          </aside>
+            </aside>
 
-          <article className="min-w-0 max-w-[780px]">
-            <Blocks blocks={page.blocks} />
+            <article className="min-w-0 max-w-[780px]">
+              <Blocks blocks={page.blocks} />
 
-            <Reveal>
-              <nav aria-label="Pages précédente et suivante" className="mt-14 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
-                {prev ? (
-                  <a
-                    href={prev.slug === 'accueil' ? '#/' : `#/${prev.slug}`}
-                    className="group flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-accent/50 hover:bg-surface-2"
-                  >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-accent transition-transform group-hover:-translate-x-0.5">
-                      <ArrowLeft className="size-4" />
-                    </span>
-                    <span className="text-[15px] font-semibold text-fg">
-                      <span className="block text-[11.5px] font-bold uppercase tracking-[0.14em] text-faint">Précédent</span>
-                      {prev.title}
-                    </span>
-                  </a>
-                ) : (
-                  <span className="hidden sm:block" />
-                )}
-                {next && (
-                  <a
-                    href={`#/${next.slug}`}
-                    className="group flex items-center justify-end gap-3 rounded-2xl border border-line bg-surface p-4 text-right transition-colors hover:border-accent/50 hover:bg-surface-2"
-                  >
-                    <span className="text-[15px] font-semibold text-fg">
-                      <span className="block text-[11.5px] font-bold uppercase tracking-[0.14em] text-faint">Suivant</span>
-                      {next.title}
-                    </span>
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-accent transition-transform group-hover:translate-x-0.5">
-                      <ArrowRight className="size-4" />
-                    </span>
-                  </a>
-                )}
-              </nav>
-            </Reveal>
-          </article>
-        </div>
-      </Container>
+              <Reveal>
+                <nav aria-label="Pages précédente et suivante" className="mt-14 grid gap-4 border-t-2 border-line pt-8 sm:grid-cols-2">
+                  {prev ? (
+                    <a
+                      href={prev.slug === 'accueil' ? '#/' : `#/${prev.slug}`}
+                      className="voxel group flex items-center gap-3 bg-surface p-4 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-[transform,box-shadow] duration-100 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
+                    >
+                      <span className="grid size-9 shrink-0 place-items-center border-2 border-line bg-surface-2 text-accent-2 transition-transform group-hover:-translate-x-0.5">
+                        <ArrowLeft className="size-4" />
+                      </span>
+                      <span className="text-[15px] font-semibold text-fg">
+                        <span className="block font-pixel text-[15px] uppercase tracking-wide text-lava">Précédent</span>
+                        {prev.title}
+                      </span>
+                    </a>
+                  ) : (
+                    <span className="hidden sm:block" />
+                  )}
+                  {next && (
+                    <a
+                      href={`#/${next.slug}`}
+                      className="voxel group flex items-center justify-end gap-3 bg-surface p-4 text-right shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-[transform,box-shadow] duration-100 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
+                    >
+                      <span className="text-[15px] font-semibold text-fg">
+                        <span className="block font-pixel text-[15px] uppercase tracking-wide text-lava">Suivant</span>
+                        {next.title}
+                      </span>
+                      <span className="grid size-9 shrink-0 place-items-center border-2 border-line bg-surface-2 text-accent-2 transition-transform group-hover:translate-x-0.5">
+                        <ArrowRight className="size-4" />
+                      </span>
+                    </a>
+                  )}
+                </nav>
+              </Reveal>
+            </article>
+          </div>
+        </Container>
+      </div>
     </div>
   )
 }

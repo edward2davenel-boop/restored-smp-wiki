@@ -20,7 +20,7 @@ export function Inline({ text }: { text: string }) {
         }
         if (part.startsWith('`') && part.endsWith('`')) {
           return (
-            <code key={i} className="rounded-md border border-line bg-white/[0.05] px-1.5 py-0.5 font-mono text-[0.86em] font-medium text-accent-2">
+            <code key={i} className="border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[0.86em] font-medium text-lava">
               {part.slice(1, -1)}
             </code>
           )
@@ -36,22 +36,22 @@ function Callout({ tone = 'info', title, text }: { tone?: 'info' | 'warn'; title
   return (
     <aside
       className={cx(
-        'relative flex gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-5 pl-6',
-        tone === 'warn' && 'border-accent/30 bg-[#1d1108]',
+        'voxel relative flex gap-4 bg-surface p-5 pl-6 shadow-[inset_0_0_0_2px_#343942,inset_0_-4px_0_#0d0f12]',
+        tone === 'warn' && 'bg-[#1a1207] shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#8a3300]',
       )}
     >
-      <span aria-hidden className={cx('absolute inset-y-0 left-0 w-1', tone === 'warn' ? 'bg-accent' : 'bg-accent/50')} />
+      <span aria-hidden className={cx('absolute inset-y-0 left-0 w-1.5', tone === 'warn' ? 'bg-lava' : 'bg-accent/70')} />
       <span
         className={cx(
-          'mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl',
-          tone === 'warn' ? 'bg-accent/15 text-accent' : 'bg-white/[0.06] text-accent',
+          'mt-0.5 grid size-9 shrink-0 place-items-center border-2',
+          tone === 'warn' ? 'border-lava/60 bg-lava/15 text-lava' : 'border-accent/50 bg-accent/10 text-accent',
         )}
       >
         <Icon className="size-4.5" />
       </span>
       <div className="min-w-0">
-        {title && <p className="font-semibold tracking-tight text-fg">{title}</p>}
-        <p className={cx('text-[15.5px] leading-relaxed text-muted', title && 'mt-1')}>
+        {title && <p className="font-pixel text-[19px] font-semibold leading-tight tracking-wide text-fg">{title}</p>}
+        <p className={cx('text-[15.5px] leading-relaxed text-muted', title && 'mt-1.5')}>
           <Inline text={text} />
         </p>
       </div>
@@ -63,8 +63,8 @@ function renderBlock(block: Block): ReactNode {
   switch (block.type) {
     case 'h':
       return (
-        <h2 className="mt-10 flex scroll-mt-28 items-center gap-3 text-[22px] font-bold leading-tight tracking-[-0.02em] text-fg first:mt-0 sm:text-[27px]">
-          <span aria-hidden className="h-5 w-1 shrink-0 rounded-full bg-accent" />
+        <h2 className="mt-10 flex scroll-mt-28 items-center gap-3 font-pixel text-[24px] font-semibold leading-tight tracking-wide text-fg first:mt-0 sm:text-[29px]">
+          <span aria-hidden className="h-5 w-1.5 shrink-0 bg-accent shadow-[inset_0_-2px_0_#b3490a]" />
           <span>
             <Inline text={block.text} />
           </span>
@@ -82,7 +82,7 @@ function renderBlock(block: Block): ReactNode {
         <Tag
           className={cx(
             'flex flex-col gap-3 pl-5 text-[16px] leading-relaxed text-muted',
-            block.ordered ? 'list-decimal' : 'list-disc',
+            block.ordered ? 'list-decimal' : 'list-[square]',
           )}
         >
           {block.items.map((item, j) => (
@@ -97,20 +97,20 @@ function renderBlock(block: Block): ReactNode {
       return <Callout tone={block.tone} title={block.title} text={block.text} />
     case 'table':
       return (
-        <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+        <div className="overflow-x-auto bg-surface shadow-[inset_0_0_0_2px_#343942,inset_0_-4px_0_#0d0f12]">
           <table className="w-full min-w-[460px] border-collapse text-left text-[15px]">
             <thead>
-              <tr className="border-b border-line bg-white/[0.03]">
+              <tr className="bg-surface-2">
                 {block.head.map((cell) => (
-                  <th key={cell} className="px-5 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-faint">
+                  <th key={cell} className="border-b-2 border-line px-5 py-3.5 font-pixel text-[15px] font-semibold uppercase tracking-wide text-lava">
                     {cell}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-line">
+            <tbody className="divide-y-2 divide-line">
               {block.rows.map((row, r) => (
-                <tr key={r} className="transition-colors hover:bg-white/[0.025]">
+                <tr key={r} className="transition-colors hover:bg-surface-2/60">
                   {row.map((cell, c) => (
                     <td key={c} className={cx('px-5 py-4 align-top leading-relaxed', c === 0 ? 'font-medium text-fg' : 'text-muted')}>
                       <Inline text={cell} />
@@ -124,10 +124,10 @@ function renderBlock(block: Block): ReactNode {
       )
     case 'commands':
       return (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        <ul className="divide-y-2 divide-line bg-surface shadow-[inset_0_0_0_2px_#343942,inset_0_-4px_0_#0d0f12]">
           {block.items.map((item) => (
-            <li key={item.cmd} className="flex flex-col gap-1.5 px-4 py-3.5 transition-colors hover:bg-white/[0.025] sm:flex-row sm:items-center sm:gap-5">
-              <code className="inline-flex w-fit shrink-0 items-center gap-2 rounded-lg border border-accent/20 bg-accent/[0.07] px-2.5 py-1.5 font-mono text-[13.5px] font-medium text-accent-2 sm:w-[280px]">
+            <li key={item.cmd} className="flex flex-col gap-1.5 px-4 py-3.5 transition-colors hover:bg-surface-2/60 sm:flex-row sm:items-center sm:gap-5">
+              <code className="inline-flex w-fit shrink-0 items-center gap-2 border-2 border-accent/40 bg-accent/10 px-2.5 py-1.5 font-mono text-[13.5px] font-medium text-lava sm:w-[280px]">
                 <Terminal className="size-3.5 shrink-0 text-accent" />
                 {item.cmd}
               </code>
