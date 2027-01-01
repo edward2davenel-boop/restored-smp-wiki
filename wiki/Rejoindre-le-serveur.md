@@ -4,16 +4,16 @@
 
 ## Prérequis
 
-- Un compte **Minecraft Java Edition**. Le serveur n'est pas ouvert à Bedrock pour le moment.
-- Minecraft **1.21.x**. Une autre version affiche « Version incompatible ».
+- Un compte **Minecraft Java Edition ou Bedrock Edition** : les deux éditions sont acceptées sur le serveur.
+- Minecraft **1.21.x** (Java ou Bedrock). Une autre version peut afficher « Version incompatible ».
 - Un pseudo Minecraft définitif : ton inventaire et tes homes sont liés à ton compte.
 - Aucun mod interdit (la liste des mods autorisés est dans la [[FAQ]]).
 
 ## Ajouter le serveur
 
-1. Lance Minecraft, puis clique sur **Multijoueur**.
+1. Lance Minecraft. Sur **Java**, clique sur **Multijoueur**. Sur **Bedrock**, va dans **Jouer** puis **Serveurs**.
 2. Clique sur **Ajouter un serveur**.
-3. Nom du serveur : `Restored SMP`. Adresse du serveur : l'IP affichée sur l'accueil.
+3. Nom du serveur : `Restored SMP`. Adresse Java : `restored.serveminecraft.net`. Adresse Bedrock : `substrate-large.tun.ply.gg`, port `19132`.
 4. Clique sur **Terminé**, puis rejoins le serveur.
 
 ## Première connexion

@@ -9,9 +9,10 @@ export const brand = {
 // ⚠️ À PERSONNALISER : remplace ces valeurs par les vraies infos de ton
 // serveur. Elles s'affichent sur l'accueil, dans la navigation et le pied de page.
 export const server = {
-  edition: 'Java Edition',
+  edition: 'Java et Bedrock',
   version: '1.21.x',
-  ip: 'À compléter',
+  ip: 'restored.serveminecraft.net',
+  bedrock: { ip: 'substrate-large.tun.ply.gg', port: '19132' },
   discord: '', // colle ici le lien d'invitation, ex. https://discord.gg/xxxxxxx
   mode: 'Survie multijoueur',
 }
@@ -29,6 +30,7 @@ export type Block =
 export type Page = {
   slug: string
   title: string
+  nav?: string
   description: string
   blocks: Block[]
 }
@@ -69,12 +71,14 @@ export const pages: Page[] = [
   {
     slug: 'accueil',
     title: 'Accueil',
+    nav: 'Accueil',
     description: 'Le point de départ du wiki Restored SMP.',
     blocks: [],
   },
   {
     slug: 'rejoindre',
     title: 'Rejoindre le serveur',
+    nav: 'Rejoindre',
     description: 'Les prérequis, les étapes de connexion et les solutions aux problèmes courants.',
     blocks: [
       {
@@ -86,8 +90,8 @@ export const pages: Page[] = [
       {
         type: 'list',
         items: [
-          'Un compte **Minecraft Java Edition**. Le serveur n’est pas ouvert à Bedrock pour le moment.',
-          'Minecraft **1.21.x**. Une autre version affiche « Version incompatible ».',
+          'Un compte **Minecraft Java Edition ou Bedrock Edition** : les deux éditions sont acceptées sur le serveur.',
+          'Minecraft **1.21.x** (Java ou Bedrock). Une autre version peut afficher « Version incompatible ».',
           'Un pseudo Minecraft définitif : ton inventaire et tes homes sont liés à ton compte.',
           'Aucun mod interdit (la liste des mods autorisés est dans la FAQ).',
         ],
@@ -97,9 +101,9 @@ export const pages: Page[] = [
         type: 'list',
         ordered: true,
         items: [
-          'Lance Minecraft, puis clique sur **Multijoueur**.',
+          'Lance Minecraft. Sur **Java**, clique sur **Multijoueur**. Sur **Bedrock**, va dans **Jouer** puis **Serveurs**.',
           'Clique sur **Ajouter un serveur**.',
-          'Nom du serveur : `Restored SMP`. Adresse du serveur : l’IP affichée sur l’accueil.',
+          'Nom du serveur : `Restored SMP`. Adresse Java : `restored.serveminecraft.net`. Adresse Bedrock : `substrate-large.tun.ply.gg`, port `19132`.',
           'Clique sur **Terminé**, puis rejoins le serveur.',
         ],
       },
@@ -141,40 +145,42 @@ export const pages: Page[] = [
       {
         type: 'callout',
         tone: 'info',
-        title: 'En résumé',
-        text: 'Sois respectueux, joue fair-play, ne touche pas à ce qui n’est pas à toi et signale les problèmes au staff au lieu de te faire justice toi-même.',
+        title: 'Règles de Restored SMP (serveur et Discord)',
+        text: 'En rejoignant Restored SMP, tu acceptes ces règles. Elles s’appliquent sur le serveur et sur le Discord.',
       },
-      { type: 'h', text: '1. Respect' },
       {
         type: 'list',
+        ordered: true,
         items: [
-          'Reste courtois avec tous les joueurs. Pas d’insultes, de harcèlement ni de discriminations.',
-          'Pas de spam, de flood ni de majuscules à répétition.',
-          'Pas de publicité pour un autre serveur, un site ou un produit.',
-          'Ne partage pas d’informations personnelles, les tiennes comme celles des autres.',
+          '**Reste respectueux** : ni harcèlement ni toxicité.',
+          '**Utilise chaque salon pour son sujet.**',
+          '**Ne ping pas le staff sans permission**, ouvre un ticket.',
+          '**Aucune triche** : hacks, macros, autoclickers ou mods avantageux.',
+          '**Deux comptes maximum.** Connexion partagée : préviens le staff.',
+          '**Aucun racisme, discrimination ou propos haineux.**',
+          '**Respecte les conditions de Discord et l’EULA de Minecraft.**',
+          '**Pseudo, skin, constructions et messages doivent rester corrects.**',
+          '**Ne mens pas au staff.**',
+          '**Ne contourne pas une sanction.**',
+          '**N’exploite pas les bugs**, signale-les.',
+          '**Pas de grief, de vol ni d’arnaque.** Ne vends que ce que tu possèdes.',
+          '**Ne partage aucune information personnelle.**',
+          '**Pas d’échange contre de l’argent réel**, des comptes ou des biens externes.',
+          '**Pas de pub pour d’autres serveurs** ni de liens non officiels.',
+          '**N’usurpe l’identité de personne.**',
+          '**Pas de spam** (annonces espacées d’au moins 5 minutes). Français ou anglais dans le chat public.',
+          '**Ne provoque pas de lag** et ne perturbe pas le serveur.',
+          '**Ne contourne pas le filtre du chat.**',
+          '**Évite la politique et la religion en public.**',
+          '**Pas de mendicité.**',
+          '**Pas de trolling ni de gêne volontaire.**',
+          '**Laisse 50 à 100 blocs** entre ton claim et celui d’un autre. Ne demande pas la suppression d’un claim sans projet dans la zone ou permission.',
+          '**Pas de flirt en public.**',
+          '**Ne manipule pas les joueurs** et ne mens pas sur la valeur d’un objet.',
         ],
       },
-      { type: 'h', text: '2. Fair-play' },
-      {
-        type: 'list',
-        items: [
-          'Aucun cheat, hack, client modifié ou macro : X-Ray, kill aura, fly, autoclicker et compagnie.',
-          'Les bugs et les failles servent à être signalés, pas à être exploités. Un bug exploité est sanctionné, même si tu l’as trouvé par hasard.',
-          'Pas de machines à lag ni de fermes qui ralentissent le serveur.',
-          'Seuls les mods listés dans la FAQ sont autorisés.',
-        ],
-      },
-      { type: 'h', text: '3. Constructions' },
-      {
-        type: 'list',
-        items: [
-          'Ne casse pas, ne vole pas et ne fouille pas ce qui ne t’appartient pas.',
-          'Construis à distance raisonnable des autres bases, sauf accord de ton voisin.',
-          'Pas de pièges ni de constructions qui bloquent les chemins ou le spawn.',
-          'Le staff peut recycler les constructions abandonnées depuis longtemps.',
-        ],
-      },
-      { type: 'h', text: '4. Sanctions' },
+      { type: 'p', text: 'Le staff décide des sanctions et des exceptions. Les règles peuvent évoluer.' },
+      { type: 'h', text: 'Sanctions' },
       {
         type: 'p',
         text: 'Le staff choisit la sanction selon la gravité et la répétition des faits. Un même écart peut passer directement à l’étape suivante en cas de récidive.',
@@ -202,6 +208,7 @@ export const pages: Page[] = [
   {
     slug: 'commandes',
     title: 'Rangs et commandes',
+    nav: 'Rangs',
     description: 'Les rangs du serveur et les commandes utiles au quotidien.',
     blocks: [
       { type: 'h', text: 'Les rangs' },
@@ -299,12 +306,68 @@ export const pages: Page[] = [
       { type: 'h', text: 'Java ou Bedrock ?' },
       {
         type: 'p',
-        text: 'Le serveur tourne sur **Java Edition**. Si une passerelle Bedrock est mise en place, elle sera annoncée sur le Discord.',
+        text: 'Oui, le serveur accepte **Java Edition** et **Bedrock Edition**. Java : `restored.serveminecraft.net`. Bedrock : `substrate-large.tun.ply.gg`, port `19132`. Utilise Minecraft **1.21.x**.',
       },
-      { type: 'h', text: 'Puis-je utiliser des mods ?' },
+      { type: 'h', text: 'Quels mods sont autorisés ?' },
       {
         type: 'p',
-        text: 'Oui, tant qu’ils ne donnent aucun avantage déloyal. **Autorisés** : Sodium, OptiFine, un zoom, une minimap sans affichage des joueurs ni des entités, les shaders et les resource packs. **Interdits** : X-Ray, fly, kill aura, autoclicker et tout client de triche.',
+        text: 'Les mods sont classés en trois listes. En cas de doute, ouvre un ticket sur le Discord avant de jouer.',
+      },
+      { type: 'h', text: 'Autorisés' },
+      {
+        type: 'list',
+        items: [
+          'Mods de performance (OptiFine, Sodium, Indium, Lithium). Ouvre un ticket si le tien n’est pas dans la liste.',
+          'Packs de texture ou mods cosmétiques personnels (shaders, capes, Visuality, Effective). Ouvre un ticket si le tien n’est pas dans la liste.',
+          'Just Enough Items (JEI)',
+          'Mods de zoom (Zoomify, OptiFine et similaires)',
+          'Fullbright (Gamma Utils)',
+          'Mods de chat (Chat Heads, Compact Chat, Stendhal et similaires)',
+          'Mods de son (Ambient Sounds et similaires)',
+          'Ambient Environment',
+          'Shulker Box Tooltips',
+          'Talk Bubbles',
+          'Mod Menu',
+          'Essentials',
+          'MouseTweaks',
+          'AutoRelog',
+          'Distant Horizons',
+          'Affichage des FPS',
+          'Customizable Crosshairs',
+          'Chest Tracker',
+          'Apple Skin',
+          'Coordinates Displayer',
+          'BetterF3',
+        ],
+      },
+      { type: 'h', text: 'Avec restrictions' },
+      {
+        type: 'list',
+        items: [
+          '**MacroKeybinds** : une seule action à la fois (exemple : `/home`). Pas d’enchaînement d’actions (exemple : `/spawn` puis `/home`).',
+          '**Minimap** : le radar des entités et les fonctions de grotte ou de sous-sol doivent être désactivés.',
+          '**Xaero’s Map** : Block map settings → Cave mode : OFF. Entity Radar Settings → Display Radar : OFF.',
+          '**Litematica** : Printer et EasyPlace / Air Place ne sont pas autorisés.',
+          '**Autosorters (coffres ou inventaires)** : autorisés, mais peuvent déclencher l’anticheat. À utiliser à tes risques.',
+        ],
+      },
+      { type: 'h', text: 'Interdits' },
+      {
+        type: 'list',
+        items: [
+          'StepUp',
+          'Autoclickers et tout mod qui automatise les clics',
+          'Tout mod qui copie la pose d’échafaudage de Bedrock',
+          'FreeCam et tout mod de caméra qui détache la vue de ton joueur',
+          'Cut Through',
+          'Inventory Move',
+          'Tout mod qui retire le brouillard sous la lave',
+          'World Downloader',
+          'Do A Barrel Roll (déclenche l’anticheat)',
+          'Tout mod qui vise automatiquement à ta place (arcs, épées et similaires)',
+          'Baritone et tout outil de minage AFK',
+          'Accurate Block Placement',
+        ],
       },
       { type: 'h', text: 'Puis-je inviter des amis ?' },
       {
@@ -333,6 +396,161 @@ export const pages: Page[] = [
       },
     ],
   },
+  {
+    slug: 'staff',
+    title: 'Staff',
+    description: 'L’équipe qui gère Restored SMP et comment la contacter.',
+    blocks: [
+      { type: 'h', text: 'L’équipe' },
+      {
+        type: 'table',
+        head: ['Rôle', 'Pseudo', 'Contact'],
+        rows: [
+          ['Owner', '_MrSteve__', 'Discord'],
+          ['Sys Admin', 'Exilie', 'Discord'],
+        ],
+      },
+      { type: 'h', text: 'Rejoindre l’équipe' },
+      {
+        type: 'p',
+        text: 'Les recrutements sont annoncés sur le Discord. Un joueur actif, respectueux et qui connaît les règles a ses chances : **aucun achat ne donne de rôle dans le staff**.',
+      },
+      { type: 'h', text: 'Signaler un abus' },
+      {
+        type: 'p',
+        text: 'Ouvre un **ticket** sur le Discord. Ne ping pas un membre du staff en privé sans permission : les tickets servent justement à garder une trace de chaque demande.',
+      },
+      {
+        type: 'callout',
+        tone: 'warn',
+        title: 'Le staff ne demande jamais tes identifiants',
+        text: 'Personne de l’équipe ne te demandera ton mot de passe Minecraft ou Discord. Signale toute tentative d’usurpation.',
+      },
+    ],
+  },
+  {
+    slug: 'vote',
+    title: 'Vote',
+    description: 'Soutiens Restored SMP en votant chaque jour pour le serveur.',
+    blocks: [
+      {
+        type: 'callout',
+        tone: 'warn',
+        title: 'Contenu provisoire',
+        text: 'Ajoute les vrais liens de vote dans `src/content.ts`. Ne mets que des sites de vote officiels.',
+      },
+      { type: 'h', text: 'Pourquoi voter ?' },
+      {
+        type: 'p',
+        text: 'Voter fait connaître le serveur et rapporte des récompenses en jeu. Tu peux voter une fois par site et par jour (toutes les 24 heures).',
+      },
+      { type: 'h', text: 'Sites de vote' },
+      {
+        type: 'table',
+        head: ['Site', 'Lien', 'Récompense'],
+        rows: [
+          ['À compléter', 'À compléter', 'À compléter'],
+        ],
+      },
+      { type: 'h', text: 'Récompenses' },
+      {
+        type: 'list',
+        items: [
+          'Une récompense à chaque vote, attribuée automatiquement ou par le staff.',
+          'Les récompenses ne donnent aucun avantage de combat : le serveur reste équitable.',
+          'Un vote non crédité ? Ouvre un ticket sur le Discord avec ton pseudo et l’heure du vote.',
+        ],
+      },
+      {
+        type: 'callout',
+        title: 'Attention aux faux sites',
+        text: 'N’entre jamais tes identifiants Minecraft sur un site de vote. Un vote ne demande que ton pseudo.',
+      },
+    ],
+  },
+  {
+    slug: 'boutique',
+    title: 'Boutique',
+    description: 'La boutique officielle de Restored SMP : ce qui est proposé et les règles d’achat.',
+    blocks: [
+      {
+        type: 'callout',
+        tone: 'warn',
+        title: 'Contenu provisoire',
+        text: 'Ajoute le lien officiel de la boutique et la liste des articles dans `src/content.ts`.',
+      },
+      { type: 'h', text: 'La boutique officielle' },
+      {
+        type: 'p',
+        text: 'La boutique est **facultative** : jouer sur Restored SMP reste entièrement gratuit. Les achats servent à soutenir l’hébergement du serveur.',
+      },
+      { type: 'h', text: 'Ce qui est proposé' },
+      {
+        type: 'list',
+        items: [
+          'Rangs cosmétiques et tags de chat.',
+          'Cosmétiques et apparence : particules, chapeaux, préfixes.',
+          'Aucun avantage de combat : pas de stuff, pas d’argent en jeu, pas d’avantage déloyal.',
+        ],
+      },
+      { type: 'h', text: 'Règles d’achat' },
+      {
+        type: 'list',
+        items: [
+          'N’achète que sur le lien officiel indiqué sur cette page ou sur le Discord.',
+          'Les achats sont définitifs et liés à ton compte : vérifie bien ton pseudo Minecraft.',
+          'Le staff ne te contactera jamais en privé pour te vendre quelque chose.',
+          'Remboursement ou problème de livraison : ouvre un ticket sur le Discord avec ta preuve d’achat.',
+        ],
+      },
+      {
+        type: 'callout',
+        title: 'Échanges entre joueurs',
+        text: 'Les échanges contre de l’argent réel, des comptes ou des biens externes sont interdits sur le serveur.',
+      },
+    ],
+  },
+  {
+    slug: 'discord',
+    title: 'Discord',
+    description: 'Rejoins la communauté Restored SMP sur Discord : annonces, support, tickets et événements.',
+    blocks: [
+      {
+        type: 'callout',
+        tone: 'warn',
+        title: 'Contenu provisoire',
+        text: 'Colle le lien d’invitation du Discord dans `server.discord` au début de `src/content.ts`. Le bouton du menu s’ouvrira alors directement sur le Discord.',
+      },
+      { type: 'h', text: 'Rejoindre le Discord' },
+      {
+        type: 'p',
+        text: 'Le Discord est le centre de la communauté : annonces du serveur, support, signalements, événements et entraide entre joueurs. Clique sur le bouton ci-dessous pour le rejoindre.',
+      },
+      { type: 'h', text: 'À quoi sert chaque salon' },
+      {
+        type: 'table',
+        head: ['Salon', 'Usage'],
+        rows: [
+          ['Annonces', 'Mises à jour, maintenances et événements du serveur.'],
+          ['Discussion', 'Échanges généraux, en français ou en anglais.'],
+          ['Entraide', 'Questions sur le serveur, commandes, connexion.'],
+          ['Tickets', 'Signalements, problèmes avec un joueur ou un achat, candidatures staff.'],
+        ],
+      },
+      { type: 'h', text: 'Règles du Discord' },
+      {
+        type: 'list',
+        items: [
+          'Les mêmes règles s’appliquent sur le serveur et sur le Discord : reste respectueux.',
+          'Utilise chaque salon pour son sujet et ne ping pas le staff sans permission.',
+          'Ouvre un ticket pour contacter l’équipe : ne les ajoute pas en ami sans invitation.',
+          'Pas de publicité pour un autre serveur ni de liens non officiels.',
+          'Le Discord suit les conditions d’utilisation de Discord.',
+        ],
+      },
+      { type: 'p', text: 'La liste complète des règles est sur la page **Règles**.' },
+    ],
+  },
 ]
 
 export const footer = {
@@ -347,6 +565,15 @@ export const footer = {
         { label: 'Rangs et commandes', href: '#/commandes' },
         { label: 'Gameplay', href: '#/gameplay' },
         { label: 'FAQ', href: '#/faq' },
+      ],
+    },
+    {
+      title: 'Communauté',
+      links: [
+        { label: 'Staff', href: '#/staff' },
+        { label: 'Vote', href: '#/vote' },
+        { label: 'Boutique', href: '#/boutique' },
+        { label: 'Discord', href: '#/discord' },
       ],
     },
     {

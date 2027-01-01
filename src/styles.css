@@ -1,97 +1,98 @@
 @import 'tailwindcss';
 
+/* Both fonts are served from this site (no third-party request). */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Display font: angular, block-built letter shapes (voxel spirit) that stay
+   fully legible at every size. Served from this site. */
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/chakra-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/chakra-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/chakra-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/chakra-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /*
-  Design tokens. Everything rounded is a squircle (see the global rule below),
-  so radii run a step larger than a plain border-radius would. The palette is
-  a warm near-black with an ember gradient: orange, amber and a red.
+  Design tokens built from the official Restored SMP logo:
+  vivid orange and red-orange faces, lava yellow glow, grass green and dirt
+  brown blocks, royal blue "S", on a deepslate dark background.
+  Text colours keep a contrast of 4.5:1 or more on the dark surfaces.
 */
 @theme {
-  --font-sans: 'Google Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-pixel: 'Chakra Petch', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
 
-  --color-bg: #0b0908;
-  --color-surface: #121010;
-  --color-surface-2: #191514;
-  --color-raised: #211b19;
-  --color-line: rgb(255 236 224 / 0.08);
-  --color-line-strong: rgb(255 236 224 / 0.14);
-  --color-fg: #f3ede8;
-  --color-muted: #a89e97;
-  --color-faint: #746a64;
-  --color-accent: #ff7a45;
-  --color-accent-2: #ffb547;
-  --color-accent-3: #ff4d6d;
-
-  --radius-control: 14px;
-  --radius-control-lg: 16px;
-  --radius-card: 24px;
-  --radius-card-sm: 18px;
-  --radius-window: 20px;
-
-  --shadow-glow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
-
-  --animate-aurora-a: aurora-a 18s ease-in-out infinite alternate;
-  --animate-aurora-b: aurora-b 22s ease-in-out infinite alternate;
-  --animate-aurora-c: aurora-c 26s ease-in-out infinite alternate;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-dash: dash 2.4s linear infinite;
-  --animate-cursor-a: cursor-a 9s ease-in-out infinite;
-  --animate-cursor-b: cursor-b 11s ease-in-out infinite;
-
-  @keyframes aurora-a {
-    from { transform: translate3d(-10%, -6%, 0) scale(1); }
-    to { transform: translate3d(12%, 8%, 0) scale(1.15); }
-  }
-  @keyframes aurora-b {
-    from { transform: translate3d(8%, 6%, 0) scale(1.1); }
-    to { transform: translate3d(-14%, -4%, 0) scale(0.95); }
-  }
-  @keyframes aurora-c {
-    from { transform: translate3d(0, 10%, 0) scale(0.9); }
-    to { transform: translate3d(6%, -10%, 0) scale(1.2); }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  @keyframes dash {
-    to { stroke-dashoffset: -24; }
-  }
-  @keyframes cursor-a {
-    0%, 100% { transform: translate(0, 0); }
-    30% { transform: translate(90px, 30px); }
-    60% { transform: translate(40px, 80px); }
-  }
-  @keyframes cursor-b {
-    0%, 100% { transform: translate(0, 0); }
-    35% { transform: translate(-70px, 50px); }
-    70% { transform: translate(-20px, -30px); }
-  }
+  --color-bg: #0e1014;
+  --color-surface: #171b22;
+  --color-surface-2: #222733;
+  --color-ink: #ffffff;
+  --color-shadow: #050608;
+  --color-line: #3b4354;
+  --color-fg: #ffffff;
+  --color-muted: #d2cfc8;
+  --color-faint: #a8adb8;
+  --color-accent: #ff7a1a;
+  --color-accent-2: #ffa040;
+  --color-accent-3: #e4472a;
+  --color-grass: #62b03e;
+  --color-dirt: #8a5a3a;
+  --color-sky: #171b22;
+  --color-lava: #ffc62e;
+  --color-royal: #6b66e8;
 }
 
 @layer base {
-  /* Every rounded rectangle is a squircle. True circles opt out with .round. */
   *,
   *::before,
   *::after {
-    corner-shape: squircle;
     border-color: var(--color-line);
-  }
-  .round,
-  .round::before,
-  .round::after {
-    corner-shape: round;
   }
 
   html {
     background-color: var(--color-bg);
     color-scheme: dark;
-    overscroll-behavior-y: none;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
@@ -99,59 +100,619 @@
     background-color: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    font-feature-settings: 'ss01', 'cv11';
-    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
   ::selection {
-    background: rgb(255 122 69 / 0.35);
-    color: #fff;
+    background: var(--color-accent);
+    color: #1c0d02;
   }
   button,
   input,
   textarea {
     font: inherit;
-    letter-spacing: inherit;
     color: inherit;
   }
   :focus-visible {
-    outline: 2px solid rgb(255 122 69 / 0.7);
+    outline: 2px solid var(--color-lava);
     outline-offset: 2px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+
+  /* Thin, square scrollbar in the site colours. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #4a5263 #0c0e12;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0c0e12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4a5263;
+    border: 2px solid #0c0e12;
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+  ::-webkit-scrollbar-corner {
+    background: #0c0e12;
   }
 }
 
-/*
-  The depth edge, as in the Freebuff desktop app: no painted border, an inset
-  1px edge and a 2px highlight along the top so the surface reads as lit from
-  above. It is drawn on ::after so it sits over children that reach the edge.
-  The element must be positioned; change the edge with --depth-edge.
-*/
-@utility depth {
-  border-color: transparent;
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow:
-      inset 0 0 0 1px var(--depth-edge, var(--color-line-strong)),
-      inset 0 2px 0 var(--depth-highlight, rgb(255 255 255 / 0.12));
-    transition: box-shadow 0.25s;
+@utility font-pixel {
+  font-family: var(--font-pixel);
+}
+
+/* Block title shadow: hard offset like a stacked block, plus a soft dark halo
+   so the title stays readable over screenshots. */
+@utility text-pixel-shadow {
+  text-shadow:
+    2px 2px 0 rgba(5, 6, 8, 0.9),
+    0 6px 22px rgba(0, 0, 0, 0.55);
+}
+
+/* Deepslate grid. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle pixel texture made of small squares, like a block face. */
+@utility bg-pixel {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    8px 8px;
+}
+
+/* Voxel block: notched corners (pixel silhouette) + hard bevels. */
+@utility voxel {
+  clip-path: polygon(
+    0 6px,
+    6px 6px,
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 6px),
+    0 calc(100% - 6px)
+  );
+}
+
+/* ------------------------------------------------------------------------
+   Motion system: clean, confident block motion.
+   Blocks settle into place with a strong ease-out and no bounce. Entrances
+   use `backwards`, so the resting state is always the fully visible one and
+   text is never hidden if an animation cannot run.
+   ------------------------------------------------------------------------ */
+
+/* Entrances: clear travel, no overshoot. */
+@keyframes rise-in {
+  from {
+    transform: translateY(30px) scale(0.985);
   }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes slide-left-in {
+  from {
+    transform: translateX(-34px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes slide-right-in {
+  from {
+    transform: translateX(34px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hero logo enters from above and settles softly. */
+@keyframes logo-in {
+  from {
+    transform: translateY(-56px) scale(0.92);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hero screenshot: slow zoom-out that gives depth to the page. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Pixel grid: drifts one cell at a time, very slowly. */
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 48px 48px;
+  }
+}
+
+/* Decorative cubes that float on the spot (wiki header). */
+@keyframes block-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Online dot: soft on/off blink, like a server LED. */
+@keyframes led-blink {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0.35;
+  }
+}
+
+/* Colour squares under a title: they build up one by one. */
+@keyframes block-pop {
+  from {
+    transform: scale(0.2);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Button sheen: a light band crosses the button on hover. */
+@keyframes sheen {
+  from {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+/* Cards arrive from far away, in perspective, and settle flat. */
+@keyframes card-settle {
+  0% {
+    transform: perspective(1000px) translate3d(0, 84px, -200px) rotateX(16deg);
+  }
+  62% {
+    transform: perspective(1000px) translate3d(0, 0, -16px) rotateX(2deg);
+  }
+  100% {
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+/* Lava glow: slow, deep pulse (never a fast flash). */
+@keyframes lava-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+
+/* Opening sequence. */
+@keyframes intro-block-fall {
+  0% {
+    transform: translate3d(0, -62vh, 0) rotate(var(--rot, 0deg));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+@keyframes intro-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes intro-wave {
+  0% {
+    opacity: 0.95;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Copy toast. */
+@keyframes toast-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -70%) scale(0.9);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -115%) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -115%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(1);
+  }
+}
+
+/* Click shards fly out of the button and fall. */
+@keyframes shard-fly {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--dx, 40px), var(--dy, 40px)) scale(0.3) rotate(var(--rot, 90deg));
+    opacity: 0;
+  }
+}
+
+/* Rising sparks in the hero: squares that climb in steps and fade. */
+@keyframes spark-rise {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  40% {
+    transform: translate(calc(var(--drift, 12px) * 0.35), -30vh) scale(0.9);
+    opacity: 0.8;
+  }
+  70% {
+    transform: translate(calc(var(--drift, 12px) * 0.9), -55vh) scale(0.65);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(var(--drift, 12px), -80vh) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Warm sun glow: slow drift across the hero screenshot. */
+@keyframes sunset-glow {
+  0%,
+  100% {
+    transform: translateX(-5%) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(5%) scale(1.06);
+    opacity: 0.7;
+  }
+}
+
+/* Copy-IP burst: squares pop up in an arc, then fall and shrink. */
+@keyframes ip-burst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(calc(var(--px, 0px) * 0.7), calc(var(--py, 10px) * -1)) scale(0.95);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--px, 0px), calc(var(--py, 10px) + 30px)) scale(0.35);
+    opacity: 0;
+  }
+}
+
+/* Reading progress bar: pixel stripes that march forward. */
+@keyframes stripe-march {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 24px 0;
+  }
+}
+
+/* One shared ease: fast start, soft landing, no bounce. */
+.logo-snap {
+  animation: logo-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-snap {
+  animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.page-snap {
+  animation: rise-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-zoom {
+  animation: hero-zoom 16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.grid-drift {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-drift 9s linear infinite;
+}
+
+/* Default state is visible; the animation only runs when the block is reached. */
+@utility reveal {
+  transform: none;
+}
+.reveal.is-in[data-motion='up'] {
+  animation: rise-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.reveal.is-in[data-motion='left'] {
+  animation: slide-left-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.reveal.is-in[data-motion='right'] {
+  animation: slide-right-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.reveal.is-in[data-motion='pop'] {
+  animation: pop-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.reveal.is-in[data-motion='far'] {
+  animation: card-settle 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Shot A (hero backdrop): slow lava pulse. */
+.lava-pulse {
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(255, 198, 46, 0.55) 0%,
+    rgba(255, 122, 26, 0.42) 32%,
+    rgba(228, 71, 42, 0.18) 55%,
+    transparent 72%
+  );
+  animation: lava-pulse 5.5s ease-in-out infinite;
+}
+
+/* Cards: 3D lift and orange glow on hover (pointer devices only). */
+.card-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-3d:hover,
+  .card-3d:focus-visible {
+    transform: perspective(900px) translateY(-9px) rotateX(5deg) rotateY(-3deg);
+    filter: drop-shadow(0 0 16px rgba(255, 122, 26, 0.55)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+  }
+}
+
+/* Page transition wall: blocks close over the screen, then scatter. */
+@keyframes wall-block-in {
+  from {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes wall-block-out {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 40vw), var(--dy, 40vh), 0) scale(0.55) rotate(var(--rot, 12deg));
+    opacity: 0;
+  }
+}
+@keyframes wall-bg-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wall-bg-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.page-wall {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.wall-bg {
+  position: absolute;
+  inset: 0;
+  background: #0e1014;
+  opacity: 0;
+  animation: wall-bg-in 0.12s linear forwards;
+}
+.wall-block {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: wall-block-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.wall-leaving .wall-bg {
+  animation: wall-bg-out 0.34s linear 0.14s forwards;
+}
+.wall-leaving .wall-block {
+  animation: wall-block-out 0.44s cubic-bezier(0.4, 0, 0.7, 1) var(--out-delay, 0s) forwards;
+}
+
+/* Opening overlay. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0e1014;
+  cursor: pointer;
+}
+.intro-leaving {
+  animation: intro-out 0.34s ease-out forwards;
+  /* Still on top and clickable while fading: no click can reach the page. */
+  pointer-events: auto;
+}
+.intro-block {
+  position: absolute;
+  display: block;
+  animation: intro-block-fall 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.28),
+    inset 0 3px 0 rgba(255, 255, 255, 0.22),
+    0 5px 0 rgba(0, 0, 0, 0.45);
+}
+.intro-logo {
+  animation: intro-logo-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.46s backwards;
+  filter: drop-shadow(0 10px 26px rgba(255, 122, 26, 0.35));
+}
+.intro-wave {
+  position: absolute;
+  inset: -60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 198, 46, 0.95) 0%, rgba(255, 122, 26, 0.85) 30%, rgba(255, 122, 26, 0) 62%);
+  animation: intro-wave 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.78s both;
+  opacity: 0;
+  pointer-events: none;
+}
+.intro-skip {
+  opacity: 0.75;
+}
+
+/* Copy toast and pixel shards. */
+.copied-toast {
+  animation: toast-pop 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  white-space: nowrap;
+}
+.shard-layer {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+}
+.shard {
+  position: absolute;
+  display: block;
+  animation: shard-fly 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Colour squares under a title appear one after another. */
+.reveal .heading-block {
+  transform-origin: left center;
+}
+.reveal.is-in .heading-block {
+  animation: block-pop 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.reveal.is-in .heading-block:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.reveal.is-in .heading-block:nth-child(3) {
+  animation-delay: 0.18s;
+}
+.reveal.is-in .heading-block:nth-child(4) {
+  animation-delay: 0.27s;
+}
+
+/* Mobile menu sheet items. */
+.sheet-item {
+  animation: slide-left-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Reading progress: two-colour pixel stripes that march forward. */
+.progress-blocks {
+  background-image: repeating-linear-gradient(90deg, #ff7a1a 0 12px, #ffc62e 12px 24px);
+  background-size: 24px 100%;
+  animation: stripe-march 0.9s linear infinite;
+}
+
+/* Button sheen on hover. */
+.btn-sheen {
+  position: relative;
+}
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+.btn-sheen:hover::after,
+.btn-sheen:focus-visible::after {
+  animation: sheen 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility animate-block-float {
+  animation: block-float 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@utility animate-led-blink {
+  animation: led-blink 1.8s steps(1, end) infinite;
 }
 
 @utility text-balance {
@@ -161,30 +722,74 @@
   text-wrap: pretty;
 }
 
-/* Soft noise, for a layer inside the hero and CTA backdrops. */
-@utility noise {
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* Respect the system setting "reduce motion": no smooth scroll, no decorative
+   animations or transitions (motion/react also handles its own animations). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .ember,
+  .lava-pulse,
+  .grid-drift,
+  .shard-layer,
+  .intro,
+  .page-wall {
+    display: none !important;
+  }
+  /* Entrance animations are off entirely: no block ever starts shifted,
+     scaled or tilted, not even for one frame. Content stays at rest. */
+  .reveal.is-in[data-motion],
+  .reveal.is-in .heading-block,
+  .hero-snap,
+  .logo-snap,
+  .page-snap,
+  .sheet-item {
+    animation: none !important;
+  }
+  .card-3d:hover,
+  .card-3d:focus-visible {
+    transform: none;
+    filter: none;
+  }
+  /* The copy toast stays fully visible without motion. */
+  .copied-toast {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translate(-50%, -115%) !important;
+  }
 }
 
-/* A fine grid that fades out towards the edges. */
-@utility grid-lines {
-  background-image:
-    linear-gradient(to right, rgb(255 236 224 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 236 224 / 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
-}
-
-/* Gradient text for a highlighted word. */
-@utility text-gradient {
-  background: linear-gradient(100deg, #ffffff 0%, #ffd2bd 40%, #ffb547 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.section-mask {
-  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+/* Lighter backdrop on small screens: fewer particles, calmer effects. */
+@media (max-width: 640px) {
+  .ember:nth-child(n + 7) {
+    display: none;
+  }
+  .pixel-shard:nth-child(n + 13) {
+    display: none;
+  }
+  .shard:nth-child(n + 7) {
+    display: none;
+  }
+  .lava-pulse {
+    animation: none;
+    opacity: 0.35;
+  }
+  .grid-drift {
+    animation: none;
+    opacity: 0.25;
+  }
+  .hero-zoom {
+    animation: none;
+    transform: none;
+  }
 }
