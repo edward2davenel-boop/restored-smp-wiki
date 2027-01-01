@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Check, Copy, Gamepad2, HelpCircle, MessageCircle, ScrollText, ShoppingBag, Terminal, ThumbsUp, Users } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import type { RefObject } from 'react'
+import { useRef, useState } from 'react'
 
 import { Inline } from '../components/Blocks'
 import { Button } from '../components/Button'
@@ -12,6 +11,7 @@ import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { ServerStatus } from '../components/ServerStatus'
 import { home, pages, server } from '../content'
+import { useParallax } from '../lib/useParallax'
 
 const pageIcons: Record<string, typeof ScrollText> = {
   regles: ScrollText,
@@ -25,36 +25,6 @@ const pageIcons: Record<string, typeof ScrollText> = {
 }
 
 const quickstartIcons = ['chat', 'server', 'scroll', 'compass']
-
-// Parallax: writes the scroll position into a CSS variable on the hero.
-// Off when the visitor asked for reduced motion and on small screens.
-function useParallax(ref: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (window.matchMedia('(max-width: 640px)').matches) return
-
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const y = Math.min(window.scrollY, el.offsetHeight)
-      el.style.setProperty('--sy', `${Math.round(y)}px`)
-    }
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (raf) window.cancelAnimationFrame(raf)
-      el.style.removeProperty('--sy')
-    }
-  }, [ref])
-}
 
 // Pixel squares that explode out of the IP box, then fall, when it is copied.
 function PixelRain({ burst }: { burst: number }) {

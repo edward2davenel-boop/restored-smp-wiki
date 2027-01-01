@@ -36,7 +36,7 @@ function Callout({ tone = 'info', title, text }: { tone?: 'info' | 'warn'; title
   return (
     <aside
       className={cx(
-        'voxel relative flex gap-4 bg-surface p-5 pl-6 shadow-[inset_0_0_0_2px_#343942,inset_0_-4px_0_#0d0f12]',
+        'card-3d voxel relative flex gap-4 bg-surface p-5 pl-6 shadow-[inset_0_0_0_2px_#343942,inset_0_-4px_0_#0d0f12]',
         tone === 'warn' && 'bg-[#1a1207] shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#8a3300]',
       )}
     >
@@ -148,7 +148,13 @@ function Blocks({ blocks }: { blocks: Block[] }) {
         <Reveal
           key={i}
           delay={Math.min(i, 6) * 0.07}
-          variant={block.type === 'h' ? 'left' : block.type === 'callout' ? 'pop' : 'up'}
+          variant={
+            block.type === 'h'
+              ? 'left'
+              : block.type === 'callout' || block.type === 'table' || block.type === 'commands'
+                ? 'far'
+                : 'up'
+          }
         >
           {renderBlock(block)}
         </Reveal>

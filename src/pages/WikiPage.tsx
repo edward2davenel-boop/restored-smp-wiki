@@ -12,13 +12,16 @@ import {
   ThumbsUp,
   Users,
 } from 'lucide-react'
+import { useRef } from 'react'
 
 import { Blocks } from '../components/Blocks'
 import { Container } from '../components/Container'
 import { LogoMark } from '../components/Logo'
 import { Reveal } from '../components/Reveal'
 import { pages, type Page } from '../content'
+import { spawnBurst } from '../lib/burst'
 import { cx } from '../lib/cx'
+import { useParallax } from '../lib/useParallax'
 
 const pageIcons: Record<string, typeof Compass> = {
   accueil: BookOpen,
@@ -65,6 +68,9 @@ export function SidebarLinks({ current }: { current: string }) {
 }
 
 export function WikiPage({ page }: { page: Page }) {
+  const headerRef = useRef<HTMLDivElement>(null)
+  useParallax(headerRef)
+
   const index = pages.findIndex((p) => p.slug === page.slug)
   const prev = pages[index - 1]
   const next = pages[index + 1]
@@ -72,17 +78,26 @@ export function WikiPage({ page }: { page: Page }) {
 
   return (
     <div className="relative pt-16">
-      {/* Page header: real server screenshot behind pixel title */}
-      <div className="relative overflow-hidden border-b-2 border-line pb-12 pt-12 sm:pb-16 sm:pt-16">
-        <img
-          src={`${import.meta.env.BASE_URL}img/sunrise.jpg`}
-          alt=""
-          className="hero-zoom absolute inset-0 h-full w-full object-cover object-center"
-        />
-        <div aria-hidden className="grid-drift absolute inset-0 opacity-60" />
+      {/* Page header: real server screenshot behind the title, light parallax */}
+      <div ref={headerRef} className="relative overflow-hidden border-b-2 border-line pb-12 pt-12 sm:pb-16 sm:pt-16">
+        <div
+          className="absolute inset-0 will-change-transform"
+          style={{ transform: 'translate3d(0, calc(var(--sy, 0px) * 0.22), 0)' }}
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}img/sunrise.jpg`}
+            alt=""
+            className="hero-zoom absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="grid-drift absolute inset-0 opacity-60" />
+        </div>
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,16,20,0.45)_0%,rgba(14,16,20,0.78)_55%,rgba(14,16,20,0.96)_100%)]" />
         <div aria-hidden className="bg-pixel absolute inset-0 opacity-35" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hidden will-change-transform md:block"
+          style={{ transform: 'translate3d(0, calc(var(--sy, 0px) * 0.4), 0)' }}
+        >
           {[
             { right: '10%', top: '22%', size: 16, delay: '0s', duration: '2.6s', color: 'bg-accent' },
             { right: '20%', top: '58%', size: 10, delay: '.5s', duration: '3s', color: 'bg-lava' },
@@ -133,7 +148,7 @@ export function WikiPage({ page }: { page: Page }) {
           <div className="grid gap-10 md:grid-cols-[248px_1fr] md:gap-12">
             <aside className="hidden md:block">
               <div className="sticky top-24">
-                <div className="voxel bg-surface p-3 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e]">
+                <div className="card-3d voxel bg-surface p-3 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e]">
                   <a href="#/" aria-label="Restored SMP · accueil" className="mb-3 flex items-center justify-center gap-2.5 border-b-2 border-line px-2 pb-3 pt-2">
                     <LogoMark className="h-12 w-auto" />
                     <span className="font-pixel text-[17px] font-bold leading-tight text-fg">Restored SMP</span>
@@ -146,12 +161,13 @@ export function WikiPage({ page }: { page: Page }) {
             <article className="min-w-0 max-w-[780px]">
               <Blocks blocks={page.blocks} />
 
-              <Reveal>
+              <Reveal variant="far">
                 <nav aria-label="Pages précédente et suivante" className="mt-14 grid gap-4 border-t-2 border-line pt-8 sm:grid-cols-2">
                   {prev ? (
                     <a
                       href={prev.slug === 'accueil' ? '#/' : `#/${prev.slug}`}
-                      className="voxel group flex items-center gap-3 bg-surface p-4 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-[transform,box-shadow] duration-100 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
+                      onPointerDown={(e) => spawnBurst(e.clientX, e.clientY)}
+                      className="card-3d voxel group flex items-center gap-3 bg-surface p-4 shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-shadow duration-100 hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
                     >
                       <span className="grid size-9 shrink-0 place-items-center border-2 border-line bg-surface-2 text-accent-2 transition-transform group-hover:-translate-x-0.5">
                         <ArrowLeft className="size-4" />
@@ -167,7 +183,8 @@ export function WikiPage({ page }: { page: Page }) {
                   {next && (
                     <a
                       href={`#/${next.slug}`}
-                      className="voxel group flex items-center justify-end gap-3 bg-surface p-4 text-right shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-[transform,box-shadow] duration-100 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
+                      onPointerDown={(e) => spawnBurst(e.clientX, e.clientY)}
+                      className="card-3d voxel group flex items-center justify-end gap-3 bg-surface p-4 text-right shadow-[inset_0_0_0_2px_#3b4354,inset_0_-4px_0_#090b0e] transition-shadow duration-100 hover:shadow-[inset_0_0_0_2px_#ff7a1a,inset_0_-4px_0_#a84300]"
                     >
                       <span className="text-[15px] font-semibold text-fg">
                         <span className="block font-pixel text-[12.5px] font-bold uppercase tracking-[0.14em] text-lava">Suivant</span>
