@@ -732,8 +732,10 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
   .ember,
@@ -743,6 +745,16 @@
   .intro,
   .page-wall {
     display: none !important;
+  }
+  /* Entrance animations are off entirely: no block ever starts shifted,
+     scaled or tilted, not even for one frame. Content stays at rest. */
+  .reveal.is-in[data-motion],
+  .reveal.is-in .heading-block,
+  .hero-snap,
+  .logo-snap,
+  .page-snap,
+  .sheet-item {
+    animation: none !important;
   }
   .card-3d:hover,
   .card-3d:focus-visible {
